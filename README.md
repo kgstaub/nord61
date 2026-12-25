@@ -1,6 +1,6 @@
 # NORD61
 
-Landing page for NORD61, an independent app studio. Plain HTML, CSS and JavaScript with no build step.
+Landing page for NORD61, an independent software studio. Plain HTML, CSS and JavaScript with no build step.
 
 - `index.html`: the whole page
 - `favicon.svg`: browser tab icon
