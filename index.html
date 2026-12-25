@@ -22,15 +22,16 @@ html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;--side:max(6vw,20px);padding:max(clamp(28px,5vw,72px),env(safe-area-inset-top)) max(var(--side),env(safe-area-inset-right)) max(clamp(24px,3.5vw,48px),env(safe-area-inset-bottom)) max(var(--side),env(safe-area-inset-left));color:var(--label-2);font:.9375rem/1.4 "Instrument Sans",system-ui,sans-serif;overflow:clip}
 main{flex:1}
 h1{display:flex;align-items:center;min-height:68vh;min-height:68svh;margin:0;line-height:0}
-summary{display:flex;align-items:center;gap:.7rem;width:fit-content;margin-bottom:40px;padding-block:8px;color:var(--label);cursor:pointer;list-style:none;border-radius:6px;-webkit-tap-highlight-color:transparent}
+summary{display:block;width:fit-content;margin-bottom:40px;padding-block:8px;color:var(--label);cursor:pointer;list-style:none;border-radius:6px;-webkit-tap-highlight-color:transparent}
 summary::-webkit-details-marker{display:none}
 summary:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
-summary svg{flex:none;width:.65rem;height:1.1rem;overflow:visible;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.32,.72,0,1)}
+summary span{white-space:nowrap}
+summary svg{width:.65rem;height:1.1rem;margin-left:.7rem;vertical-align:-.02em;overflow:visible;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.32,.72,0,1)}
 .open summary svg{transform:rotate(90deg)}
 @media (hover:hover){summary:hover svg{transform:translateX(4px)}.open summary:hover svg{transform:rotate(90deg)}}
 @media (prefers-reduced-motion:reduce){summary svg{transition:none}}
 article{max-width:37rem;margin-top:-16px;padding-bottom:clamp(96px,16vw,176px);color:var(--label);font-size:1.1875rem;line-height:1.6}
-h2{margin:0;font-size:min(1.75rem,7.2vw + .1rem);line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2{margin:0;font-size:1.75rem;line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 p{margin:0 0 1.25em;text-wrap:pretty}
 .sign{margin:2.5em 0 0;font-size:1.0625rem;line-height:1.5;color:var(--label-2)}
 .sign strong{font-weight:600;color:var(--label)}
@@ -64,7 +65,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
   </h1>
 
   <details id="letter">
-    <summary><h2>A letter from the founder</h2><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></summary>
+    <summary><h2>A letter from the <span>founder<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></span></h2></summary>
     <article>
     <p>I’ve always had a fascination with how things are made.</p>
     <p>Whether it’s a beautifully engineered mechanical watch, a carefully constructed piece of furniture or a wonderfully simple application, there is something deeply satisfying about discovering the thought and care that went into creating it.</p>
