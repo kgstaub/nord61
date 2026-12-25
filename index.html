@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NORD61 software studio</title>
-<meta name="claude:search" content="Page for NORD61, an independent software studio: the wordmark, a letter from the founder that unfolds when its title is clicked, and a small footer, light or deep forest green to match the visitor's system setting. The green degree sign in the wordmark is a ring that visitors can push, drag and throw around above the letter.">
+<meta name="claude:search" content="One-screen holding page for NORD61, an independent software studio: just the wordmark and a small footer, light or deep forest green to match the visitor's system setting. The green degree sign in the wordmark is a ring that visitors can push, drag and throw around the page.">
 <meta name="description" content="NORD61 is an independent software studio creating beautifully simple applications for everyday life.">
 <meta property="og:title" content="nord61°">
 <meta property="og:description" content="An independent software studio creating beautifully simple applications for everyday life.">
@@ -20,21 +20,8 @@
 *{box-sizing:border-box}
 html{overflow:hidden auto;background:var(--bg);-webkit-text-size-adjust:100%}
 body{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;--side:max(6vw,20px);padding:max(clamp(28px,5vw,72px),env(safe-area-inset-top)) max(var(--side),env(safe-area-inset-right)) max(clamp(24px,3.5vw,48px),env(safe-area-inset-bottom)) max(var(--side),env(safe-area-inset-left));color:var(--label-2);font:.9375rem/1.4 "Instrument Sans",system-ui,sans-serif}
-main{flex:1}
-h1{display:flex;align-items:center;min-height:68vh;min-height:68svh;margin:0;line-height:0}
-summary{display:block;width:fit-content;margin-bottom:40px;padding-block:8px;color:var(--label);cursor:pointer;list-style:none;border-radius:6px;-webkit-tap-highlight-color:transparent}
-summary::-webkit-details-marker{display:none}
-summary:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
-summary span{white-space:nowrap}
-summary svg{width:.65rem;height:1.1rem;margin-left:.7rem;vertical-align:-.02em;overflow:visible;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.32,.72,0,1)}
-.open summary svg{transform:rotate(90deg)}
-@media (hover:hover){summary:hover svg{transform:translateX(4px)}.open summary:hover svg{transform:rotate(90deg)}}
-@media (prefers-reduced-motion:reduce){summary svg{transition:none}}
-article{max-width:37rem;margin-top:-16px;padding-bottom:clamp(96px,16vw,176px);color:var(--label);font-size:1.1875rem;line-height:1.6}
-h2{margin:0;font-size:1.75rem;line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
-p{margin:0 0 1.25em;text-wrap:pretty}
-.sign{margin:2.5em 0 0;font-size:1.0625rem;line-height:1.5;color:var(--label-2)}
-.sign strong{font-weight:600;color:var(--label)}
+h1{margin:0;line-height:0}
+main{flex:1;display:flex;align-items:center;padding-block:40px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
 
 .mark{position:relative;z-index:1;display:block;--h:clamp(60px,11vw,168px);height:var(--h);width:calc(var(--h)*3361/720);overflow:visible;pointer-events:none}
@@ -50,7 +37,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
 </head>
 <body>
 <main>
-  <h1 id="stage">
+  <h1>
   <svg class="mark" viewBox="0 0 3361 720" preserveAspectRatio="xMinYMid meet" role="group" aria-label="NORD61">
       <g id="letters">
         <path d="M0 720V210H147V330H150V720ZM355 720V404Q355 362 333.5 341Q312 320 271 320Q236 320 208.5 336Q181 352 165.5 380Q150 408 150 446L137 323Q162 267 210.5 233.5Q259 200 330 200Q415 200 460 247.5Q505 295 505 375V720Z"/>
@@ -63,31 +50,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
       <g id="ring" role="button" tabindex="0" aria-label="Push the degree sign" transform="translate(3239 122)"><circle class="hit" r="280"/><circle class="line" r="94"/></g>
   </svg>
   </h1>
-
-  <details id="letter">
-    <summary><h2>A letter from the <span>founder<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></span></h2></summary>
-    <article>
-    <p>I’ve always had a fascination with how things are made.</p>
-    <p>Whether it’s a beautifully engineered mechanical watch, a carefully constructed piece of furniture or a wonderfully simple application, there is something deeply satisfying about discovering the thought and care that went into creating it.</p>
-    <p>The little details. The deliberate decisions. The things you might never consciously notice, but would miss if they weren’t there.</p>
-    <p>I believe software deserves that same level of craftsmanship.</p>
-    <p>Over the years, I’ve worked with software of all shapes and sizes. And somewhere along the way, I found myself increasingly drawn to the idea of building something of my own. Something I would genuinely enjoy using. Something I could take pride in creating and refining for years to come.</p>
-    <p>That’s how NORD61 came to be.</p>
-    <p>An independent software studio with the freedom to explore ideas, take its time and be particular about the details. A place where design and engineering are equally important, where simplicity takes effort and where knowing what to leave out is as important as knowing what to put in.</p>
-    <p>My ambition is deliberately modest. To build a small collection of exceptionally well-made applications that earn a lasting place in people’s everyday lives.</p>
-    <p>Applications that feel familiar from the moment you open them. That respect your time, your attention and your privacy. And that, every once in a while, make you smile because someone cared enough to get a seemingly insignificant detail just right.</p>
-    <p>There is a certain joy in making things well.</p>
-    <p>And that, ultimately, is why I started this journey.</p>
-    <p class="sign"><strong>Kenneth Staub</strong><br>Founder</p>
-    </article>
-  </details>
 </main>
 
 <footer><span>Independent by nature.</span><span>© <span id="yr">2026</span> NORD61</span></footer>
 
 <script>
 {
-  // The degree sign: a ring that can be pushed, dragged and thrown around the space above the letter.
+  // The degree sign: a ring that can be pushed, dragged and thrown around the page.
   // Positions are in the units of the SVG viewBox; speeds are set in pixels and multiplied by `px`.
   const $ = id => document.getElementById(id);
   const ring = $('ring'), svg = ring.ownerSVGElement;
@@ -133,7 +102,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
       b.y = hop.y + (HOME.y - hop.y) * e - hop.high * px * 4 * p * (1 - p);
       if (p === 1) { mode = 'home'; draw(); return; }
     } else {
-      const r = document.body.getBoundingClientRect(), a = toSvg(r.left, r.top), z = toSvg(r.right, $('stage').getBoundingClientRect().bottom);
+      const r = document.body.getBoundingClientRect(), a = toSvg(r.left, r.top), z = toSvg(r.right, r.bottom);
       const box = {left: a.x, top: a.y, right: z.x, bottom: z.y}, steps = 12, h = dt / steps, max = 2200 * px;
       for (let i = 0; i < steps; i++) {
         if (mode === 'held') { b.vx = (aim.x - b.x) * 22; b.vy = (aim.y - b.y) * 22; }
@@ -191,31 +160,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
     hop = {...HOME, t: performance.now(), ms: 420, high: 16};
     start('hop');
   }, 900);
-
-  // The letter unfolds and folds; a click halfway through turns it round
-  const letter = $('letter'), title = letter.querySelector('summary'), text = letter.querySelector('article');
-  let fold = null;
-  title.addEventListener('click', e => {
-    e.preventDefault();
-    const open = !letter.classList.contains('open'), from = letter.offsetHeight;
-    fold?.cancel();
-    letter.classList.toggle('open', open);
-    letter.open = open;
-    if (calm.matches) return;
-    const to = letter.offsetHeight, ease = 'cubic-bezier(.32,.72,0,1)';
-    letter.open = true;
-    letter.style.overflow = 'clip';
-    letter.style.overflowClipMargin = '10px';
-    text.animate({opacity: open ? [0, 1] : [1, 0]}, {duration: open ? 500 : 200, easing: 'ease-out', fill: open ? 'none' : 'forwards', id: 'fade'});
-    const run = fold = letter.animate({height: [from + 'px', to + 'px']}, {duration: open ? 550 : 400, easing: ease});
-    run.onfinish = () => {
-      letter.open = open;
-      letter.style.overflow = letter.style.overflowClipMargin = '';
-      text.getAnimations().forEach(a => a.cancel());
-    };
-  });
-  // Opened some other way, such as by the browser's search
-  letter.addEventListener('toggle', () => letter.classList.contains('open') || fold?.playState === 'running' || letter.classList.toggle('open', letter.open));
 
   $('yr').textContent = new Date().getFullYear();
 }
