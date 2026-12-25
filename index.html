@@ -11,20 +11,20 @@
 <meta name="theme-color" content="#f7f9f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#142521" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/albert-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Geist";src:url(fonts/geist-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(fonts/albert-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{color-scheme:light dark;--bg:#f7f9f7;--label:#142521;--label-2:#465750;--accent:#526d00}
 @media (prefers-color-scheme:dark){:root{--bg:#142521;--label:#f5f4ef;--label-2:#b9c6bf;--accent:#d4e57b}}
 @media (prefers-contrast:more){:root{--label-2:var(--label)}}
 *{box-sizing:border-box}
 html{overflow:hidden auto;background:var(--bg);-webkit-text-size-adjust:100%}
-body{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;--side:max(6vw,20px);padding:max(clamp(28px,5vw,72px),env(safe-area-inset-top)) max(var(--side),env(safe-area-inset-right)) max(clamp(24px,3.5vw,48px),env(safe-area-inset-bottom)) max(var(--side),env(safe-area-inset-left));color:var(--label-2);font:.9375rem/1.4 "Geist",system-ui,sans-serif}
+body{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;--side:max(6vw,20px);padding:max(clamp(28px,5vw,72px),env(safe-area-inset-top)) max(var(--side),env(safe-area-inset-right)) max(clamp(24px,3.5vw,48px),env(safe-area-inset-bottom)) max(var(--side),env(safe-area-inset-left));color:var(--label-2);font:.9375rem/1.4 "Albert Sans",system-ui,sans-serif}
 h1{margin:0;line-height:0}
 main{flex:1;display:flex;align-items:center;padding-block:40px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
 
-.mark{position:relative;z-index:1;display:block;--h:clamp(60.9px,11vw,168px);height:var(--h);width:calc(var(--h)*3219/720);overflow:visible;pointer-events:none}
+.mark{position:relative;z-index:1;display:block;--h:clamp(61.5px,11vw,168px);height:var(--h);width:calc(var(--h)*3069/720);overflow:visible;pointer-events:none}
 .mark path{fill:var(--label)}
 #ring{pointer-events:auto;cursor:grab;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
 #ring:active{cursor:grabbing}
@@ -38,16 +38,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
 <body>
 <main>
   <h1>
-  <svg class="mark" viewBox="0 0 3219 720" preserveAspectRatio="xMinYMid meet" role="group" aria-label="NORD61">
+  <svg class="mark" viewBox="0 0 3069 720" preserveAspectRatio="xMinYMid meet" role="group" aria-label="NORD61">
       <g id="letters">
-        <path d="M0 720V178.5H117.6L122.7 330.6L107.5 324.5Q115.6 267.7 141 233.2Q166.3 198.8 202.8 182.5Q239.3 166.3 282.9 166.3Q342.8 166.3 383.8 192.7Q424.9 219 446.2 265.2Q467.5 311.3 467.5 372.2V720H337.7V413.7Q337.7 368.1 328.6 336.7Q319.4 305.2 298.6 288.5Q277.9 271.8 243.4 271.8Q191.7 271.8 160.7 308.3Q129.8 344.8 129.8 413.7V720Z"/>
-        <path d="M801.1 732.2Q721 732.2 660.7 697.2Q600.3 662.2 567.4 598.3Q534.4 534.4 534.4 449.2Q534.4 363 567.4 299.7Q600.3 236.3 660.7 201.3Q721 166.3 801.1 166.3Q881.2 166.3 941.1 201.3Q1000.9 236.3 1033.9 299.7Q1066.8 363 1066.8 449.2Q1066.8 534.4 1033.9 598.3Q1000.9 662.2 941.1 697.2Q881.2 732.2 801.1 732.2ZM801.1 626.7Q864 626.7 898 580.1Q931.9 533.4 931.9 449.2Q931.9 366.1 898 318.9Q864 271.8 801.1 271.8Q738.3 271.8 703.8 318.9Q669.3 366.1 669.3 449.2Q669.3 533.4 703.8 580.1Q738.3 626.7 801.1 626.7Z"/>
-        <path d="M1136.8 720V178.5H1258.5L1263.5 328.6L1252.4 326.5Q1264.6 248.5 1298.5 213.5Q1332.5 178.5 1391.3 178.5H1441V290H1390.3Q1348.7 290 1321.4 302.2Q1294 314.4 1280.3 340.2Q1266.6 366.1 1266.6 407.7V720Z"/>
-        <path d="M1673.2 732.2Q1604.3 732.2 1554.1 697.7Q1503.9 663.2 1476.5 599.3Q1449.1 535.4 1449.1 449.2Q1449.1 363 1476.5 299.2Q1503.9 235.3 1554.6 200.8Q1605.3 166.3 1673.2 166.3Q1730 166.3 1773.1 189.6Q1816.2 213 1838.5 255.5V0H1968.3V720H1844.6L1841.6 639.9Q1819.3 683.5 1774.6 707.8Q1730 732.2 1673.2 732.2ZM1712.8 626.7Q1753.4 626.7 1781.2 606.4Q1809.1 586.1 1823.8 546.1Q1838.5 506 1838.5 449.2Q1838.5 391.4 1823.8 351.9Q1809.1 312.3 1781.2 292.1Q1753.4 271.8 1712.8 271.8Q1654 271.8 1619 318.9Q1584 366.1 1584 449.2Q1584 530.4 1619 578.5Q1654 626.7 1712.8 626.7Z"/>
-        <path d="M2327.3 736.2Q2239.1 736.2 2178.3 697.7Q2117.4 659.2 2086.5 585.1Q2055.5 511.1 2055.5 407.7Q2055.5 317.4 2072.8 240.3Q2090 163.3 2125.5 106Q2161 48.7 2217.8 16.2Q2274.6 -16.2 2353.7 -16.2Q2455.1 -16.2 2513.9 33.5Q2572.7 83.2 2593 166.3L2467.3 176.5Q2455.1 138.9 2429.7 118.1Q2404.4 97.4 2352.7 97.4Q2275.6 97.4 2231.5 163.3Q2187.4 229.2 2183.3 367.1L2163 363Q2174.2 331.6 2200.1 304.2Q2225.9 276.8 2264.5 260.1Q2303 243.4 2354.7 243.4Q2426.7 243.4 2481.5 272.8Q2536.2 302.2 2566.1 356.5Q2596.1 410.7 2596.1 482.7Q2596.1 561.8 2562.1 619.1Q2528.1 676.4 2467.8 706.3Q2407.4 736.2 2327.3 736.2ZM2327.3 625.7Q2388.2 625.7 2426.2 587.7Q2464.2 549.6 2464.2 482.7Q2464.2 441.1 2447.5 409.7Q2430.8 378.3 2401.9 361.5Q2373 344.8 2333.4 344.8Q2291.8 344.8 2259.9 361.5Q2227.9 378.3 2209.2 409.7Q2190.4 441.1 2190.4 482.7Q2190.4 525.3 2207.2 557.2Q2223.9 589.2 2254.8 607.4Q2285.7 625.7 2327.3 625.7Z"/>
-        <path d="M2794.8 720V226.1H2640.7V125.7H2702.5Q2746.1 125.7 2772.5 114.6Q2798.9 103.4 2810.5 75.5Q2822.2 47.7 2822.2 0H2926.6V720Z"/>
+        <path d="M0 220H116L125 271Q149 244 183.5 228.5Q218 213 258 213Q317 213 358.5 238Q400 263 422.5 310.5Q445 358 445 428V720H316V445Q316 387 293 358Q270 329 224 329Q177 329 152.5 358.5Q128 388 128 446V720H0Z"/>
+        <path d="M758 727Q685 727 628 695.5Q571 664 538.5 606.5Q506 549 506 471Q506 392 539.5 334Q573 276 631 244.5Q689 213 761 213Q833 213 891 244.5Q949 276 983 333.5Q1017 391 1017 469Q1017 548 982.5 606Q948 664 889.5 695.5Q831 727 758 727ZM757 612Q788 612 816 596.5Q844 581 862 549.5Q880 518 880 469Q880 422 863 390.5Q846 359 818.5 343.5Q791 328 759 328Q728 328 701.5 343.5Q675 359 659.5 390.5Q644 422 644 471Q644 518 659 549.5Q674 581 700 596.5Q726 612 757 612Z"/>
+        <path d="M1085 220H1201L1210 284Q1231 258 1257.5 241.5Q1284 225 1316 218.5Q1348 212 1383 220V340Q1356 331 1326.5 335Q1297 339 1271.5 356Q1246 373 1229.5 404.5Q1213 436 1213 484V720H1085Z"/>
+        <path d="M1788 295 1772 297V0H1900V720H1784L1776 658Q1752 686 1712.5 706.5Q1673 727 1621 727Q1556 727 1506 695Q1456 663 1428 605.5Q1400 548 1400 470Q1400 392 1428 334Q1456 276 1506 244.5Q1556 213 1621 213Q1680 213 1722.5 237Q1765 261 1788 295ZM1538 470Q1538 533 1570 571.5Q1602 610 1654 610Q1686 610 1712.5 593.5Q1739 577 1755.5 546Q1772 515 1772 470Q1772 425 1755.5 394Q1739 363 1712.5 346.5Q1686 330 1654 330Q1602 330 1570 368.5Q1538 407 1538 470Z"/>
+        <path d="M2240 727Q2165 727 2105 695Q2045 663 2011 607Q1977 551 1977 479Q1977 423 2000 366Q2023 309 2069 249L2246 20H2394L2186 285L2056 423Q2074 344 2130 297.5Q2186 251 2265 251Q2332 251 2385.5 279.5Q2439 308 2470.5 359.5Q2502 411 2502 482Q2502 553 2466.5 608.5Q2431 664 2372 695.5Q2313 727 2240 727ZM2114 482Q2114 521 2129 550.5Q2144 580 2172 596Q2200 612 2240 612Q2280 612 2307.5 596Q2335 580 2349.5 550.5Q2364 521 2364 482Q2364 442 2349.5 413.5Q2335 385 2307.5 369.5Q2280 354 2240 354Q2200 354 2172 369.5Q2144 385 2129 413.5Q2114 442 2114 482Z"/>
+        <path d="M2642 133H2546V20H2777V720H2642Z"/>
       </g>
-      <g id="ring" role="button" tabindex="0" aria-label="Push the degree sign" transform="translate(3097 122)"><circle class="hit" r="290"/><circle class="line" r="92"/></g>
+      <g id="ring" role="button" tabindex="0" aria-label="Push the degree sign" transform="translate(2947 122)"><circle class="hit" r="290"/><circle class="line" r="92"/></g>
   </svg>
   </h1>
 </main>
@@ -60,7 +60,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
   // Positions are in the units of the SVG viewBox; speeds are set in pixels and multiplied by `px`.
   const $ = id => document.getElementById(id);
   const ring = $('ring'), svg = ring.ownerSVGElement;
-  const HOME = {x: 3097, y: 122}, RAD = 122;
+  const HOME = {x: 2947, y: 122}, RAD = 122;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const b = {...HOME, vx: 0, vy: 0};
   let mode = 'home', aim = null, down = null, hop = null, last = 0, still = 0, freed = 0, px = 1;

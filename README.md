@@ -4,7 +4,7 @@ Landing page for NORD61, an independent software studio. Plain HTML, CSS and Jav
 
 - `index.html`: the whole page
 - `favicon.svg`: browser tab icon
-- `fonts/`: Geist by Vercel, regular weight, self-hosted (SIL Open Font License), with one change: the full stop is round instead of square. The wordmark and icon are drawn from its semibold and bold weights as outlines
+- `fonts/`: Albert Sans by Andreas Rasmussen, regular weight, self-hosted (SIL Open Font License). The wordmark and icon are drawn from its bold weight as outlines
 
 The page follows the visitor's light or dark setting; both sets of colours are at the top of the styles in `index.html`. It also responds to Increase Contrast and Reduce Motion.
 
