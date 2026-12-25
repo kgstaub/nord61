@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NORD61 app studio</title>
-<meta name="claude:search" content="Landing page for NORD61, an independent, founder-led app studio that develops its own digital products. Introduces the studio, presents Limni, its water level app for Swiss lakes and rivers now in beta, and gives a contact address. A large wordmark on deep forest green has a lime full stop that visitors can push, drag and throw like a ball.">
+<meta name="claude:search" content="Landing page for NORD61, an independent, founder-led app studio that develops its own digital products. Introduces the studio, presents Limni, its water level app for Swiss lakes and rivers now in beta, and gives a contact address. A large wordmark on deep forest green ends in a lime degree sign, a ring that visitors can push, drag and throw.">
 <meta name="description" content="NORD61 is an independent, founder-led app studio. We turn curiosity into thoughtfully crafted digital products.">
-<meta property="og:title" content="NORD61. Independent by nature.">
+<meta property="og:title" content="NORD61° – Independent by nature">
 <meta property="og:description" content="An independent, founder-led app studio. We turn curiosity into thoughtfully crafted digital products.">
 <meta name="theme-color" content="#f5f4ef">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -22,8 +22,8 @@ body{margin:0;background:var(--snow);color:var(--forest);font:17px/1.55 "Instrum
 h1,h2,p{margin:0}
 h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
 /* The brand lime is too faint on light backgrounds, so those use a deeper one */
-.stop{color:var(--aurora-deep)}
-.limni .stop,.talk .stop{color:var(--aurora)}
+.deg{color:var(--aurora-deep)}
+.limni .deg,.talk .deg{color:var(--aurora)}
 h1{font-size:clamp(42px,6.6vw,96px)}
 h2{font-size:clamp(36px,5vw,72px)}
 a{color:inherit}
@@ -51,7 +51,7 @@ a{color:inherit}
 .play p{text-wrap:balance;position:absolute;top:22px;left:var(--gut);right:var(--gut);font-size:16px;color:#b9c6bf}
 #ball{cursor:grab;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
 #ball:active{cursor:grabbing}
-#ball .dot{fill:var(--aurora)}
+#ball .ring{fill:none;stroke:var(--aurora);stroke-width:56}
 #ball .hit{fill:transparent;r:190px}
 #ball:focus-visible .hit{stroke:var(--aurora);stroke-width:14;r:150px}
 
@@ -99,13 +99,13 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
-  <a class="logo" href="#main">NORD61.</a>
+  <a class="logo" href="#main" aria-label="NORD61">NORD61°</a>
   <nav aria-label="Main"><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main id="main">
 <div class="hero wrap two">
-  <h1>Good ideas deserve good software<span class="stop">.</span></h1>
+  <h1>Good ideas deserve good software<span class="deg" aria-hidden="true">°</span></h1>
   <div>
     <p class="lead">NORD61 is an independent app studio. We turn curiosity into thoughtfully crafted digital products.</p>
     <div class="acts"><a class="btn main" href="#products">Explore our products</a><a class="btn" href="#about">About the studio</a></div>
@@ -113,8 +113,8 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
 </div>
 
 <div class="play wrap" id="play">
-  <p>The full stop is independent too. Give it a push.</p>
-  <svg viewBox="0 0 4008 720" role="group" aria-label="NORD61.">
+  <p>The degree sign is independent too. Give it a push.</p>
+  <svg viewBox="0 0 4064 720" role="group" aria-label="NORD61°">
       <g id="letters">
         <path d="M0 720V0H199L519 636L470 648V0H620V720H421L101 84L150 72V720Z"/>
         <path d="M1051 730Q971 730 903.5 703Q836 676 786.5 626.5Q737 577 709.5 508.5Q682 440 682 357Q682 247 729 164.5Q776 82 859.5 36Q943 -10 1050 -10Q1159 -10 1242 36Q1325 82 1372.5 165Q1420 248 1420 358Q1420 440 1392.5 508.5Q1365 577 1315.5 626.5Q1266 676 1198.5 703Q1131 730 1051 730ZM1050 608Q1113 608 1161 576Q1209 544 1236.5 487.5Q1264 431 1264 356Q1264 282 1237 227Q1210 172 1162 142Q1114 112 1050 112Q987 112 939 142Q891 172 864.5 226.5Q838 281 838 356Q838 432 865 488.5Q892 545 940 576.5Q988 608 1050 608Z"/>
@@ -123,13 +123,13 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
         <path d="M3147 730Q3005 730 2927.5 637.5Q2850 545 2850 376Q2850 257 2887.5 170.5Q2925 84 2994 37Q3063 -10 3156 -10Q3261 -10 3327.5 45.5Q3394 101 3409 199H3256Q3251 155 3223.5 131.5Q3196 108 3155 108Q3082 108 3046 171Q3010 234 3010 366V431L2979 422Q2990 374 3018 339Q3046 304 3088.5 285Q3131 266 3184 266Q3254 266 3307 294.5Q3360 323 3389.5 374.5Q3419 426 3419 495Q3419 566 3385.5 619Q3352 672 3291 701Q3230 730 3147 730ZM3136 612Q3187 612 3221.5 582.5Q3256 553 3256 496Q3256 439 3220.5 410.5Q3185 382 3134 382Q3082 382 3046 410.5Q3010 439 3010 494Q3010 531 3027.5 557.5Q3045 584 3073.5 598Q3102 612 3136 612Z"/>
         <path d="M3636 720V132L3653 147Q3638 178 3610 204.5Q3582 231 3544.5 249.5Q3507 268 3461 277V127Q3498 122 3538 102.5Q3578 83 3610.5 55.5Q3643 28 3657 0H3786V720Z"/>
       </g>
-      <g id="ball" role="button" tabindex="0" aria-label="Push the full stop" transform="translate(3916 628)"><circle class="hit" r="190"/><circle class="dot" r="92"/></g>
+      <g id="ball" role="button" tabindex="0" aria-label="Push the degree sign" transform="translate(3942 122)"><circle class="hit" r="190"/><circle class="ring" r="94"/></g>
   </svg>
 </div>
 
 <section class="about wrap" id="about">
   <div class="two">
-    <h2>Independent by nature<span class="stop">.</span></h2>
+    <h2>Independent by nature<span class="deg" aria-hidden="true">°</span></h2>
     <div class="lead">
       <p>NORD61 is founder-led and privately owned. We build software around our own ideas, with no client projects and no agency business.</p>
       <p>We want to make applications that improve everyday life a little.</p>
@@ -144,13 +144,13 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
 
 <section class="products wrap" id="products">
   <div class="two">
-  <h2>Something is taking shape<span class="stop">.</span></h2>
+  <h2>Something is taking shape<span class="deg" aria-hidden="true">°</span></h2>
   <p class="lead">Our first product, Limni, is now in beta testing. Each product has its own name and identity, and each is made by NORD61.</p>
   </div>
   <article class="limni">
     <div>
       <h3><img src="products/limni-icon.webp" alt="" width="64" height="64">Limni</h3>
-      <p class="line">Know before the water rises<span class="stop">.</span></p>
+      <p class="line">Know before the water rises<span class="deg" aria-hidden="true">°</span></p>
       <p>Limni shows the current level of lakes and rivers across Switzerland, and warns you before they reach the mark that matters to you.</p>
       <p>Coming to the App Store for iPhone and Apple Watch. Free during the beta.</p>
       <a class="btn" href="https://limni.app">Visit limni.app</a>
@@ -163,24 +163,24 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
 <section class="talk wrap" id="contact">
   <div class="two">
     <div>
-      <h2>Say hello<span class="stop">.</span></h2>
+      <h2>Say hello<span class="deg" aria-hidden="true">°</span></h2>
       <!-- TODO before launch: secure the nord61.studio domain and mailbox, or change this address (appears twice on the next line) -->
       <a class="mail" href="mailto:hello@nord61.studio">hello@nord61.studio</a>
     </div>
     <p class="lead">For questions about the studio, or about what we’re making.</p>
   </div>
   <footer>
-    <p class="sign">NORD61.<small>INDEPENDENT APP STUDIO</small></p>
+    <p class="sign">NORD61°<small>INDEPENDENT APP STUDIO</small></p>
     <p>© <span id="yr">2026</span> Nord61 OÜ<br>Estonia · Europe</p>
   </footer>
 </section>
 
 <script>
 {
-  // The full stop: a ball that can be pushed, dragged and thrown. Units are those of the SVG viewBox.
+  // The degree sign: a ring that can be pushed, dragged and thrown. Units are those of the SVG viewBox.
   const $ = id => document.getElementById(id);
   const play = $('play'), ball = $('ball'), svg = play.querySelector('svg');
-  const HOME = {x: 3916, y: 628}, RAD = 92, FLOOR = 720, GRAVITY = 6500, MAX = 7000;
+  const HOME = {x: 3942, y: 122}, RAD = 122, FLOOR = 720, GRAVITY = 6500, MAX = 7000;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const b = {...HOME, vx: 0, vy: 0};
   let mode = 'home', aim = null, last = 0, still = 0, hop = null;
@@ -193,7 +193,7 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
   const toSvg = (x, y) => new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse());
   const draw = () => ball.setAttribute('transform', `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)})`);
 
-  // Move the ball out of whatever it touches and reflect its speed; returns the impact speed
+  // Move the ring out of whatever it touches and reflect its speed; returns the impact speed
   const bounce = (nx, ny, depth, spring) => {
     b.x += nx * depth; b.y += ny * depth;
     const v = b.vx * nx + b.vy * ny;
@@ -286,8 +286,8 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); push(); }
   });
 
-  // One small hop after loading, to show that it moves
-  if (!calm.matches) setTimeout(() => { if (mode === 'home' && !down) { b.vx = 0; b.vy = -1900; start('free'); } }, 900);
+  // It drops once after loading, to show that it moves
+  if (!calm.matches) setTimeout(() => { if (mode === 'home' && !down) { b.vx = 0; b.vy = -1100; start('free'); } }, 900);
 
   $('yr').textContent = new Date().getFullYear();
 }
