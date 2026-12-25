@@ -11,26 +11,26 @@
 <meta name="theme-color" content="#f7f9f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#142521" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/kodchasan-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Kodchasan";src:url(fonts/kodchasan-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Geist";src:url(fonts/geist-400.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{color-scheme:light dark;--bg:#f7f9f7;--label:#142521;--label-2:#465750;--accent:#526d00}
 @media (prefers-color-scheme:dark){:root{--bg:#142521;--label:#f5f4ef;--label-2:#b9c6bf;--accent:#d4e57b}}
 @media (prefers-contrast:more){:root{--label-2:var(--label)}}
 *{box-sizing:border-box}
 html{overflow:hidden auto;background:var(--bg);-webkit-text-size-adjust:100%}
-body{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;--side:max(6vw,20px);padding:max(clamp(28px,5vw,72px),env(safe-area-inset-top)) max(var(--side),env(safe-area-inset-right)) max(clamp(24px,3.5vw,48px),env(safe-area-inset-bottom)) max(var(--side),env(safe-area-inset-left));color:var(--label-2);font:500 .9375rem/1.4 "Kodchasan",system-ui,sans-serif}
+body{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;--side:max(6vw,20px);padding:max(clamp(28px,5vw,72px),env(safe-area-inset-top)) max(var(--side),env(safe-area-inset-right)) max(clamp(24px,3.5vw,48px),env(safe-area-inset-bottom)) max(var(--side),env(safe-area-inset-left));color:var(--label-2);font:.9375rem/1.4 "Geist",system-ui,sans-serif}
 h1{margin:0;line-height:0}
 main{flex:1;display:flex;align-items:center;padding-block:40px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
 
-.mark{position:relative;z-index:1;display:block;--h:clamp(60.8px,11vw,168px);height:var(--h);width:calc(var(--h)*3313/720);overflow:visible;pointer-events:none}
+.mark{position:relative;z-index:1;display:block;--h:clamp(60.9px,11vw,168px);height:var(--h);width:calc(var(--h)*3219/720);overflow:visible;pointer-events:none}
 .mark path{fill:var(--label)}
 #ring{pointer-events:auto;cursor:grab;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
 #ring:active{cursor:grabbing}
-#ring .line{fill:none;stroke:var(--accent);stroke-width:68;transition:stroke-width .15s}
-@media (hover:hover){#ring:hover .line{stroke-width:80}}
-#ring:active .line{stroke-width:54}
+#ring .line{fill:none;stroke:var(--accent);stroke-width:60;transition:stroke-width .15s}
+@media (hover:hover){#ring:hover .line{stroke-width:72}}
+#ring:active .line{stroke-width:48}
 #ring .hit{fill:transparent}
 #ring:focus-visible .hit{stroke:var(--accent);stroke-width:26}
 </style>
@@ -38,16 +38,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
 <body>
 <main>
   <h1>
-  <svg class="mark" viewBox="0 0 3313 720" preserveAspectRatio="xMinYMid meet" role="group" aria-label="NORD61">
+  <svg class="mark" viewBox="0 0 3219 720" preserveAspectRatio="xMinYMid meet" role="group" aria-label="NORD61">
       <g id="letters">
-        <path d="M0 679.2V296Q0 272.3 13.8 259Q27.5 245.7 51.2 245.7Q75.9 245.7 89.6 259Q103.4 272.3 103.4 296V333Q173.6 245.7 291.2 245.7Q381.3 245.7 433 300.7Q484.7 355.7 484.7 452.5V679.2Q484.7 702.9 470 716.2Q455.3 729.5 430.7 729.5Q406 729.5 392.3 716.2Q378.5 702.9 378.5 679.2V452.5Q378.5 393.7 350 362.4Q321.6 331.1 269.4 331.1Q193.5 331.1 149.9 376.1Q106.2 421.2 106.2 498V679.2Q106.2 702 91.5 715.7Q76.8 729.5 53.1 729.5Q28.5 729.5 14.2 716.2Q0 702.9 0 679.2Z"/>
-        <path d="M540.7 487.6Q540.7 417.4 574.4 362.4Q608.1 307.4 670.7 276.5Q733.3 245.7 815.8 245.7Q898.3 245.7 960.9 276.5Q1023.6 307.4 1057.2 362.4Q1090.9 417.4 1090.9 487.6Q1090.9 557.8 1057.2 612.8Q1023.6 667.8 960.9 698.7Q898.3 729.5 815.8 729.5Q733.3 729.5 670.7 698.7Q608.1 667.8 574.4 612.8Q540.7 557.8 540.7 487.6ZM983.7 487.6Q983.7 414.5 938.2 372.8Q892.6 331.1 815.8 331.1Q738 331.1 693 372.8Q647.9 414.5 647.9 487.6Q647.9 560.6 693 602.4Q738 644.1 815.8 644.1Q892.6 644.1 938.2 602.4Q983.7 560.6 983.7 487.6Z"/>
-        <path d="M1165.8 679.2V296Q1165.8 272.3 1179.6 259Q1193.4 245.7 1217.1 245.7Q1241.7 245.7 1255.5 259Q1269.2 272.3 1269.2 296V335.8Q1330.9 255.2 1431.5 255.2H1453.3Q1478.9 255.2 1493.6 266.6Q1508.3 277.9 1508.3 297.9Q1508.3 318.7 1493.6 329.6Q1478.9 340.6 1453.3 340.6H1422.9Q1353.7 340.6 1312.9 382.8Q1272.1 425 1272.1 498V679.2Q1272.1 702 1257.4 715.7Q1242.7 729.5 1219 729.5Q1194.3 729.5 1180.1 716.2Q1165.8 702.9 1165.8 679.2Z"/>
-        <path d="M1494.1 488.5Q1494.1 415.5 1524.9 360.5Q1555.7 305.5 1613.6 275.6Q1671.5 245.7 1750.2 245.7Q1811.9 245.7 1854.5 266.6Q1897.2 287.4 1932.3 327.3L1933.3 50.3Q1933.3 26.6 1947.5 13.3Q1961.7 0 1986.4 0Q2011.1 0 2025.3 13.3Q2039.5 26.6 2039.5 50.3V679.2Q2039.5 702.9 2025.3 716.2Q2011.1 729.5 1986.4 729.5Q1962.7 729.5 1948 715.7Q1933.3 702 1933.3 679.2V646Q1867.8 729.5 1747.4 729.5Q1672.4 729.5 1615 700.6Q1557.6 671.6 1525.8 617.1Q1494.1 562.5 1494.1 488.5ZM1933.3 487.6Q1933.3 414.5 1886.3 372.8Q1839.4 331.1 1762.5 331.1Q1686.6 331.1 1644 373.3Q1601.3 415.5 1601.3 488.5Q1601.3 563.5 1644 603.8Q1686.6 644.1 1762.5 644.1Q1842.2 644.1 1887.7 602.4Q1933.3 560.6 1933.3 487.6Z"/>
-        <path d="M2117.3 387Q2117.3 280.8 2152.9 204.4Q2188.5 128.1 2254.9 87.3Q2321.3 46.5 2412.3 46.5Q2547 46.5 2640.9 126.2Q2658 141.3 2658 161.3Q2658 179.3 2640.9 195.4Q2627.7 207.7 2611.5 207.7Q2593.5 207.7 2569.8 189.7Q2529 158.4 2493.4 145.6Q2457.9 132.8 2412.3 132.8Q2321.3 132.8 2271 196.4Q2220.7 259.9 2220.7 366.2L2222.6 367.1Q2252 322.5 2303.7 296Q2355.4 269.4 2418 269.4Q2538.5 269.4 2606.8 330.6Q2675.1 391.8 2675.1 498Q2675.1 606.2 2603.5 667.8Q2531.9 729.5 2407.6 729.5Q2317.5 729.5 2252 688.7Q2186.6 647.9 2151.9 571.1Q2117.3 494.2 2117.3 387ZM2567 499.9Q2567 433.5 2523.3 394.6Q2479.7 355.7 2407.6 355.7Q2362.1 355.7 2324.6 374.2Q2287.1 392.7 2265.8 425.9Q2244.4 459.1 2244.4 500.9Q2244.4 564.4 2290.9 603.8Q2337.4 643.2 2407.6 643.2Q2478.7 643.2 2522.8 603.8Q2567 564.4 2567 499.9Z"/>
-        <path d="M2897.1 679.2V163.2L2803.2 199.2Q2788.9 204.9 2775.7 204.9Q2761.4 204.9 2750 198.3Q2738.7 191.6 2733 179.3Q2727.3 167.9 2727.3 156.5Q2727.3 143.2 2736.3 132.3Q2745.3 121.4 2762.4 114.8L2936 49.3Q2946.4 45.5 2956.8 45.5Q2978.7 45.5 2991.9 59.8Q3005.2 74 3005.2 97.7V679.2Q3005.2 702 2990.5 715.7Q2975.8 729.5 2951.1 729.5Q2926.5 729.5 2911.8 716.2Q2897.1 702.9 2897.1 679.2Z"/>
+        <path d="M0 720V178.5H117.6L122.7 330.6L107.5 324.5Q115.6 267.7 141 233.2Q166.3 198.8 202.8 182.5Q239.3 166.3 282.9 166.3Q342.8 166.3 383.8 192.7Q424.9 219 446.2 265.2Q467.5 311.3 467.5 372.2V720H337.7V413.7Q337.7 368.1 328.6 336.7Q319.4 305.2 298.6 288.5Q277.9 271.8 243.4 271.8Q191.7 271.8 160.7 308.3Q129.8 344.8 129.8 413.7V720Z"/>
+        <path d="M801.1 732.2Q721 732.2 660.7 697.2Q600.3 662.2 567.4 598.3Q534.4 534.4 534.4 449.2Q534.4 363 567.4 299.7Q600.3 236.3 660.7 201.3Q721 166.3 801.1 166.3Q881.2 166.3 941.1 201.3Q1000.9 236.3 1033.9 299.7Q1066.8 363 1066.8 449.2Q1066.8 534.4 1033.9 598.3Q1000.9 662.2 941.1 697.2Q881.2 732.2 801.1 732.2ZM801.1 626.7Q864 626.7 898 580.1Q931.9 533.4 931.9 449.2Q931.9 366.1 898 318.9Q864 271.8 801.1 271.8Q738.3 271.8 703.8 318.9Q669.3 366.1 669.3 449.2Q669.3 533.4 703.8 580.1Q738.3 626.7 801.1 626.7Z"/>
+        <path d="M1136.8 720V178.5H1258.5L1263.5 328.6L1252.4 326.5Q1264.6 248.5 1298.5 213.5Q1332.5 178.5 1391.3 178.5H1441V290H1390.3Q1348.7 290 1321.4 302.2Q1294 314.4 1280.3 340.2Q1266.6 366.1 1266.6 407.7V720Z"/>
+        <path d="M1673.2 732.2Q1604.3 732.2 1554.1 697.7Q1503.9 663.2 1476.5 599.3Q1449.1 535.4 1449.1 449.2Q1449.1 363 1476.5 299.2Q1503.9 235.3 1554.6 200.8Q1605.3 166.3 1673.2 166.3Q1730 166.3 1773.1 189.6Q1816.2 213 1838.5 255.5V0H1968.3V720H1844.6L1841.6 639.9Q1819.3 683.5 1774.6 707.8Q1730 732.2 1673.2 732.2ZM1712.8 626.7Q1753.4 626.7 1781.2 606.4Q1809.1 586.1 1823.8 546.1Q1838.5 506 1838.5 449.2Q1838.5 391.4 1823.8 351.9Q1809.1 312.3 1781.2 292.1Q1753.4 271.8 1712.8 271.8Q1654 271.8 1619 318.9Q1584 366.1 1584 449.2Q1584 530.4 1619 578.5Q1654 626.7 1712.8 626.7Z"/>
+        <path d="M2327.3 736.2Q2239.1 736.2 2178.3 697.7Q2117.4 659.2 2086.5 585.1Q2055.5 511.1 2055.5 407.7Q2055.5 317.4 2072.8 240.3Q2090 163.3 2125.5 106Q2161 48.7 2217.8 16.2Q2274.6 -16.2 2353.7 -16.2Q2455.1 -16.2 2513.9 33.5Q2572.7 83.2 2593 166.3L2467.3 176.5Q2455.1 138.9 2429.7 118.1Q2404.4 97.4 2352.7 97.4Q2275.6 97.4 2231.5 163.3Q2187.4 229.2 2183.3 367.1L2163 363Q2174.2 331.6 2200.1 304.2Q2225.9 276.8 2264.5 260.1Q2303 243.4 2354.7 243.4Q2426.7 243.4 2481.5 272.8Q2536.2 302.2 2566.1 356.5Q2596.1 410.7 2596.1 482.7Q2596.1 561.8 2562.1 619.1Q2528.1 676.4 2467.8 706.3Q2407.4 736.2 2327.3 736.2ZM2327.3 625.7Q2388.2 625.7 2426.2 587.7Q2464.2 549.6 2464.2 482.7Q2464.2 441.1 2447.5 409.7Q2430.8 378.3 2401.9 361.5Q2373 344.8 2333.4 344.8Q2291.8 344.8 2259.9 361.5Q2227.9 378.3 2209.2 409.7Q2190.4 441.1 2190.4 482.7Q2190.4 525.3 2207.2 557.2Q2223.9 589.2 2254.8 607.4Q2285.7 625.7 2327.3 625.7Z"/>
+        <path d="M2794.8 720V226.1H2640.7V125.7H2702.5Q2746.1 125.7 2772.5 114.6Q2798.9 103.4 2810.5 75.5Q2822.2 47.7 2822.2 0H2926.6V720Z"/>
       </g>
-      <g id="ring" role="button" tabindex="0" aria-label="Push the degree sign" transform="translate(3185 128)"><circle class="hit" r="290"/><circle class="line" r="94"/></g>
+      <g id="ring" role="button" tabindex="0" aria-label="Push the degree sign" transform="translate(3097 122)"><circle class="hit" r="290"/><circle class="line" r="92"/></g>
   </svg>
   </h1>
 </main>
@@ -60,7 +60,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
   // Positions are in the units of the SVG viewBox; speeds are set in pixels and multiplied by `px`.
   const $ = id => document.getElementById(id);
   const ring = $('ring'), svg = ring.ownerSVGElement;
-  const HOME = {x: 3185, y: 128}, RAD = 128;
+  const HOME = {x: 3097, y: 122}, RAD = 122;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const b = {...HOME, vx: 0, vy: 0};
   let mode = 'home', aim = null, down = null, hop = null, last = 0, still = 0, freed = 0, px = 1;
