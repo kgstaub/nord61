@@ -2,32 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NORD61 software studio</title>
-<meta name="claude:search" content="One-screen holding page for NORD61, an independent software studio: just the wordmark and a small footer on deep forest green. The lime degree sign in the wordmark is a ring that visitors can push, drag and throw around the page.">
+<meta name="claude:search" content="One-screen holding page for NORD61, an independent software studio: just the wordmark and a small footer, light or deep forest green to match the visitor's system setting. The green degree sign in the wordmark is a ring that visitors can push, drag and throw around the page.">
 <meta name="description" content="NORD61 is an independent software studio creating beautifully simple applications for everyday life.">
 <meta property="og:title" content="nord61°">
 <meta property="og:description" content="An independent software studio creating beautifully simple applications for everyday life.">
-<meta name="theme-color" content="#142521">
+<meta name="theme-color" content="#f7f9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#142521" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:dark;--forest:#142521;--snow:#f5f4ef;--soft:#b9c6bf;--aurora:#d4e57b}
+:root{color-scheme:light dark;--bg:#f7f9f7;--label:#142521;--label-2:#465750;--accent:#526d00}
+@media (prefers-color-scheme:dark){:root{--bg:#142521;--label:#f5f4ef;--label-2:#b9c6bf;--accent:#d4e57b}}
+@media (prefers-contrast:more){:root{--label-2:var(--label)}}
 *{box-sizing:border-box}
-html{background:var(--forest);-webkit-text-size-adjust:100%}
-body{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;padding:clamp(28px,5vw,72px) max(6vw,20px) clamp(24px,3.5vw,48px);color:var(--soft);font:15px/1.55 "Instrument Sans",system-ui,sans-serif;overflow:clip}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;--side:max(6vw,20px);padding:max(clamp(28px,5vw,72px),env(safe-area-inset-top)) max(var(--side),env(safe-area-inset-right)) max(clamp(24px,3.5vw,48px),env(safe-area-inset-bottom)) max(var(--side),env(safe-area-inset-left));color:var(--label-2);font:.9375rem/1.4 "Instrument Sans",system-ui,sans-serif;overflow:clip}
 h1{margin:0;line-height:0}
 main{flex:1;display:flex;align-items:center;padding-block:40px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
 
 .mark{position:relative;z-index:1;display:block;--h:clamp(60px,11vw,168px);height:var(--h);width:calc(var(--h)*3361/720);overflow:visible;pointer-events:none}
-.mark path{fill:var(--snow)}
+.mark path{fill:var(--label)}
 #ring{pointer-events:auto;cursor:grab;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
 #ring:active{cursor:grabbing}
-#ring .line{fill:none;stroke:var(--aurora);stroke-width:56}
+#ring .line{fill:none;stroke:var(--accent);stroke-width:56;transition:stroke-width .15s}
+@media (hover:hover){#ring:hover .line{stroke-width:68}}
+#ring:active .line{stroke-width:44}
 #ring .hit{fill:transparent}
-#ring:focus-visible .hit{stroke:var(--aurora);stroke-width:26}
+#ring:focus-visible .hit{stroke:var(--accent);stroke-width:26}
 </style>
 </head>
 <body>
@@ -121,7 +126,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
     mode = next; still = 0; freed = performance.now(); px = 1 / svg.getScreenCTM().a;
     if (idle) { last = freed; requestAnimationFrame(frame); }
   };
-  const push = () => { b.vx = (250 + Math.random() * 350) * px; b.vy = -500 * px; start('free'); };
+  // Straight back to its place, also used instead of bouncing when motion is reduced
+  const goHome = (ms, high) => { b.vx = b.vy = 0; start('hop'); hop = {x: b.x, y: b.y, t: performance.now(), ms, high}; };
+  const push = () => { if (calm.matches) { goHome(250, 6); return; } b.vx = (250 + Math.random() * 350) * px; b.vy = -500 * px; start('free'); };
 
   ring.addEventListener('pointerdown', e => {
     if (e.button) return;
@@ -138,12 +145,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
   const release = e => {
     if (!down) return;
     const moved = down.moved; down = null;
-    if (moved) start('free'); else if (e.type === 'pointerup') push();
+    if (moved) { if (calm.matches) goHome(250, 0); else start('free'); } else if (e.type === 'pointerup') push();
   };
   ring.addEventListener('pointerup', release);
   ring.addEventListener('pointercancel', release);
   ring.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); push(); }
+    if (e.key === 'Escape' && mode === 'free') goHome(300, 0);
   });
 
   // One small hop after loading, to show that it moves
