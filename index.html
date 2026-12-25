@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NORD61 software studio</title>
-<meta name="claude:search" content="One-screen landing page for NORD61, an independent software studio creating beautifully simple applications for everyday life. A wordmark, one headline and an email address on deep forest green. The lime degree sign in the wordmark is a ring that visitors can push, drag and throw around the page.">
+<meta name="claude:search" content="One-screen holding page for NORD61, an independent software studio: just the wordmark and a small footer on deep forest green. The lime degree sign in the wordmark is a ring that visitors can push, drag and throw around the page.">
 <meta name="description" content="NORD61 is an independent software studio creating beautifully simple applications for everyday life.">
-<meta property="og:title" content="nord61° – Good software. Thoughtfully made.">
+<meta property="og:title" content="nord61°">
 <meta property="og:description" content="An independent software studio creating beautifully simple applications for everyday life.">
 <meta name="theme-color" content="#142521">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -16,17 +16,12 @@
 :root{color-scheme:dark;--forest:#142521;--snow:#f5f4ef;--soft:#b9c6bf;--aurora:#d4e57b}
 *{box-sizing:border-box}
 html{background:var(--forest);-webkit-text-size-adjust:100%}
-body{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:56px;min-height:100vh;min-height:100svh;margin:0;padding:clamp(28px,5vw,72px) max(6vw,20px) clamp(24px,3.5vw,48px);color:var(--soft);font:18px/1.55 "Instrument Sans",system-ui,sans-serif;overflow:clip}
-h1,p{margin:0}
-h1{margin-left:-.032em;color:var(--snow);font-size:clamp(40px,6vw,88px);font-weight:600;letter-spacing:-.03em;line-height:1.04}
-h1 span{display:block}
-main p{max-width:34em;margin-top:clamp(20px,2.4vw,32px);font-size:clamp(18px,1.5vw,21px);text-wrap:pretty}
-a{color:var(--snow);font-weight:600;text-decoration-color:var(--aurora);text-decoration-thickness:2px;text-underline-offset:7px}
-a:hover{text-decoration-thickness:4px}
-a:focus-visible{outline:3px solid var(--aurora);outline-offset:6px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;font-size:15px}
+body{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;padding:clamp(28px,5vw,72px) max(6vw,20px) clamp(24px,3.5vw,48px);color:var(--soft);font:15px/1.55 "Instrument Sans",system-ui,sans-serif;overflow:clip}
+h1{margin:0;line-height:0}
+main{flex:1;display:flex;align-items:center;padding-block:40px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
 
-.mark{position:relative;z-index:1;display:block;--h:clamp(40px,4.4vw,60px);height:var(--h);width:calc(var(--h)*3361/720);overflow:visible;pointer-events:none}
+.mark{position:relative;z-index:1;display:block;--h:clamp(60px,11vw,168px);height:var(--h);width:calc(var(--h)*3361/720);overflow:visible;pointer-events:none}
 .mark path{fill:var(--snow)}
 #ring{pointer-events:auto;cursor:grab;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
 #ring:active{cursor:grabbing}
@@ -36,7 +31,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;fo
 </style>
 </head>
 <body>
-<header>
+<main>
+  <h1>
   <svg class="mark" viewBox="0 0 3361 720" preserveAspectRatio="xMinYMid meet" role="group" aria-label="NORD61">
       <g id="letters">
         <path d="M0 720V210H147V330H150V720ZM355 720V404Q355 362 333.5 341Q312 320 271 320Q236 320 208.5 336Q181 352 165.5 380Q150 408 150 446L137 323Q162 267 210.5 233.5Q259 200 330 200Q415 200 460 247.5Q505 295 505 375V720Z"/>
@@ -48,13 +44,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;fo
       </g>
       <g id="ring" role="button" tabindex="0" aria-label="Push the degree sign" transform="translate(3239 122)"><circle class="hit" r="280"/><circle class="line" r="94"/></g>
   </svg>
-</header>
-
-<main>
-  <h1><span>Good software.</span> <span>Thoughtfully made.</span></h1>
-  <p>An independent software studio creating beautifully simple applications for everyday life. Our first product is in development.</p>
-  <!-- TODO before launch: secure the nord61.studio domain and mailbox, or change this address (appears twice on the next line) -->
-  <p><a href="mailto:hello@nord61.studio">hello@nord61.studio</a></p>
+  </h1>
 </main>
 
 <footer><span>Independent by nature.</span><span>© <span id="yr">2026</span> NORD61</span></footer>

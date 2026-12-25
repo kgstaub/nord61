@@ -8,4 +8,4 @@ Landing page for NORD61, an independent software studio. Plain HTML, CSS and Jav
 
 Preview with `python3 -m http.server`, then open http://localhost:8000. The site is served by GitHub Pages from the root of the default branch (Settings → Pages → Deploy from a branch), so every push there goes live.
 
-Before going live, confirm that the `hello@nord61.studio` mailbox exists, and add a legal notice and privacy policy. The legal entity belongs there, not on this page.
+Still to add: a legal notice and a privacy policy. The legal entity belongs there, not on this page.
