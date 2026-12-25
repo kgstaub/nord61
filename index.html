@@ -4,105 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NORD61 software studio</title>
-<meta name="claude:search" content="Landing page for NORD61, an independent software studio creating beautifully simple applications for everyday life. Says its first product is in development, then presents the studio, its six product principles and a contact address. A large lowercase wordmark on deep green ends in a lime degree sign, a ring that visitors can push, drag and throw.">
+<meta name="claude:search" content="One-screen landing page for NORD61, an independent software studio creating beautifully simple applications for everyday life. A wordmark, one headline and an email address on deep forest green. The lime degree sign in the wordmark is a ring that visitors can push, drag and throw around the page.">
 <meta name="description" content="NORD61 is an independent software studio creating beautifully simple applications for everyday life.">
 <meta property="og:title" content="nord61° – Good software. Thoughtfully made.">
 <meta property="og:description" content="An independent software studio creating beautifully simple applications for everyday life.">
-<meta name="theme-color" content="#f5f4ef">
+<meta name="theme-color" content="#142521">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:light;
-  --forest:#142521;--snow:#f5f4ef;--mist:#82958b;--aurora:#d4e57b;--haze:#e6eae1;
-  --soft:#4b5e56;--gut:max(5vw,18px)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--snow);color:var(--forest);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,p{margin:0}
-h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
-h1{font-size:clamp(42px,7.4vw,112px)}
-h1 span,h2 span{display:block}
-h2{font-size:clamp(36px,5vw,72px)}
-a{color:inherit}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.wrap{padding-inline:var(--gut)}
-.skip{position:absolute;left:-999px}.skip:focus{left:var(--gut);top:8px;background:var(--snow);padding:8px;z-index:9}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:2px solid var(--forest);border-radius:25px;font-size:16px;font-weight:600;text-decoration:none;transition:background .15s,color .15s}
-.btn.main{background:var(--forest);color:var(--snow)}
-.btn:hover{background:var(--aurora);border-color:var(--aurora);color:var(--forest)}
+:root{color-scheme:dark;--forest:#142521;--snow:#f5f4ef;--soft:#b9c6bf;--aurora:#d4e57b}
+*{box-sizing:border-box}
+html{background:var(--forest);-webkit-text-size-adjust:100%}
+body{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:56px;min-height:100vh;min-height:100svh;margin:0;padding:clamp(28px,5vw,72px) max(6vw,20px) clamp(24px,3.5vw,48px);color:var(--soft);font:18px/1.55 "Instrument Sans",system-ui,sans-serif;overflow:clip}
+h1,p{margin:0}
+h1{color:var(--snow);font-size:clamp(40px,6vw,88px);font-weight:600;letter-spacing:-.03em;line-height:1.04}
+h1 span{display:block}
+main p{max-width:34em;margin-top:clamp(20px,2.4vw,32px);font-size:clamp(18px,1.5vw,21px);text-wrap:pretty}
+a{color:var(--snow);font-weight:600;text-decoration-color:var(--aurora);text-decoration-thickness:2px;text-underline-offset:7px}
+a:hover{text-decoration-thickness:4px}
+a:focus-visible{outline:3px solid var(--aurora);outline-offset:6px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;font-size:15px}
 
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
-.logo{display:flex;align-items:center;min-height:44px;font-weight:700;font-size:23px;letter-spacing:-.025em;text-decoration:none}
-.top nav{display:flex;gap:clamp(14px,2.5vw,32px)}
-.top nav a{display:flex;align-items:center;min-height:44px;font-weight:500;font-size:16px;text-decoration:none}
-.top nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-
-.two{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px 5vw;align-items:end}
-.hero{padding-block:clamp(22px,5vh,64px) clamp(26px,5vh,52px)}
-.lead{color:var(--soft);font-size:clamp(18px,1.4vw,21px);line-height:1.5;max-width:38ch}
-.intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 48px;margin-top:clamp(20px,2.6vw,36px)}
-.intro .lead{max-width:none;text-wrap:balance}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
-
-.play{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:clamp(400px,54vh,620px);padding-bottom:clamp(28px,3.4vw,52px);background:var(--forest);color:var(--snow);overflow:hidden}
-.play svg{display:block;width:100%;overflow:visible}
-.play path{fill:var(--snow)}
-.play p{text-wrap:balance;position:absolute;top:22px;left:var(--gut);right:var(--gut);font-size:16px;color:#b9c6bf}
-#ball{cursor:grab;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
-#ball:active{cursor:grabbing}
-#ball .ring{fill:none;stroke:var(--aurora);stroke-width:56}
-#ball .hit{fill:transparent;r:190px}
-#ball:focus-visible .hit{stroke:var(--aurora);stroke-width:14;r:150px}
-
-.about,.products,.talk{padding-block:clamp(72px,10vw,150px)}
-.about .two{align-items:start}
-.about .lead{max-width:46ch}
-.about .lead p+p{margin-top:.8em}
-.traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,56px) 5vw;margin:clamp(48px,6vw,88px) 0 0}
-.traits div{border-top:2px solid var(--forest);padding-top:18px}
-dt{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.025em}
-dd{margin:6px 0 0;color:var(--soft)}
-.products{background:var(--haze)}
-.talk{background:var(--forest);color:var(--snow);padding-bottom:0}
-.talk .lead,footer{color:#b9c6bf}
-.sign{color:var(--snow)}
-.marks{flex-basis:100%;font-size:13px}
-.mail{display:inline-block;margin-top:26px;font-size:clamp(21px,2.6vw,36px);font-weight:600;letter-spacing:-.025em;overflow-wrap:anywhere;text-decoration-color:var(--aurora);text-decoration-thickness:3px;text-underline-offset:8px}
-.mail:hover{text-decoration-thickness:5px}
-footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 32px;margin-top:clamp(72px,10vw,150px);padding-block:0 26px;font-size:15px}
-.sign{font-size:clamp(34px,4vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1}
-.sign small{display:block;margin-top:10px;font-size:13px;font-weight:500;letter-spacing:.2em;line-height:1.4}
-
-@media(max-width:760px){
-  .two{grid-template-columns:minmax(0,1fr)}
-  .hero{padding-top:14px}
-  .play{height:clamp(260px,38vh,400px)}
-  .traits{grid-template-columns:minmax(0,1fr)}
-  #ball .hit{r:270px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.mark{position:relative;z-index:1;display:block;height:clamp(40px,4.4vw,60px);width:max-content;overflow:visible;pointer-events:none}
+.mark path{fill:var(--snow)}
+#ring{pointer-events:auto;cursor:grab;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
+#ring:active{cursor:grabbing}
+#ring .line{fill:none;stroke:var(--aurora);stroke-width:56}
+#ring .hit{fill:transparent}
+#ring:focus-visible .hit{stroke:var(--aurora);stroke-width:26}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top wrap">
-  <a class="logo" href="#main" aria-label="NORD61">nord61°</a>
-  <nav aria-label="Main"><a href="#products">Products</a><a href="#about">About</a></nav>
-</header>
-
-<main id="main">
-<div class="hero wrap">
-  <h1><span>Good software.</span> <span>Thoughtfully made.</span></h1>
-  <div class="intro">
-    <p class="lead">An independent software studio creating beautifully simple applications for everyday life.</p>
-    <div class="acts"><a class="btn main" href="#products">What we’re making</a><a class="btn" href="#about">About the studio</a></div>
-  </div>
-</div>
-
-<div class="play wrap" id="play">
-  <p>The degree sign is independent too. Give it a push.</p>
-  <svg viewBox="0 0 3361 720" role="group" aria-label="nord61°">
+<header>
+  <svg class="mark" viewBox="0 0 3361 720" role="group" aria-label="NORD61">
       <g id="letters">
         <path d="M0 720V210H147V330H150V720ZM355 720V404Q355 362 333.5 341Q312 320 271 320Q236 320 208.5 336Q181 352 165.5 380Q150 408 150 446L137 323Q162 267 210.5 233.5Q259 200 330 200Q415 200 460 247.5Q505 295 505 375V720Z"/>
         <path d="M843 730Q759 730 695.5 696.5Q632 663 596.5 602.5Q561 542 561 463Q561 384 596.5 325Q632 266 695.5 233Q759 200 843 200Q928 200 991.5 233Q1055 266 1090 325Q1125 384 1125 463Q1125 542 1089.5 602.5Q1054 663 990.5 696.5Q927 730 843 730ZM843 612Q878 612 906.5 594Q935 576 952 542.5Q969 509 969 462Q969 393 932.5 355.5Q896 318 843 318Q790 318 753.5 356Q717 394 717 462Q717 509 734 542.5Q751 576 779.5 594Q808 612 843 612Z"/>
@@ -111,147 +46,99 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
         <path d="M2444 730Q2302 730 2224.5 637.5Q2147 545 2147 376Q2147 257 2184.5 170.5Q2222 84 2291 37Q2360 -10 2453 -10Q2558 -10 2624.5 45.5Q2691 101 2706 199H2553Q2548 155 2520.5 131.5Q2493 108 2452 108Q2379 108 2343 171Q2307 234 2307 366V431L2276 422Q2287 374 2315 339Q2343 304 2385.5 285Q2428 266 2481 266Q2551 266 2604 294.5Q2657 323 2686.5 374.5Q2716 426 2716 495Q2716 566 2682.5 619Q2649 672 2588 701Q2527 730 2444 730ZM2433 612Q2484 612 2518.5 582.5Q2553 553 2553 496Q2553 439 2517.5 410.5Q2482 382 2431 382Q2379 382 2343 410.5Q2307 439 2307 494Q2307 531 2324.5 557.5Q2342 584 2370.5 598Q2399 612 2433 612Z"/>
         <path d="M2933 720V132L2950 147Q2935 178 2907 204.5Q2879 231 2841.5 249.5Q2804 268 2758 277V127Q2795 122 2835 102.5Q2875 83 2907.5 55.5Q2940 28 2954 0H3083V720Z"/>
       </g>
-      <g id="ball" role="button" tabindex="0" aria-label="Push the degree sign" transform="translate(3239 122)"><circle class="hit" r="190"/><circle class="ring" r="94"/></g>
+      <g id="ring" role="button" tabindex="0" aria-label="Push the degree sign" transform="translate(3239 122)"><circle class="hit" r="280"/><circle class="line" r="94"/></g>
   </svg>
-</div>
+</header>
 
-<section class="products wrap" id="products">
-  <div class="two">
-  <h2>Something is taking shape.</h2>
-  <p class="lead">Our first product is in development. We will release it when it is ready, and keep refining it after that.</p>
-  </div>
-</section>
-
-<section class="about wrap" id="about">
-  <div class="two">
-    <h2>Independent by nature.</h2>
-    <div class="lead">
-      <p>We are an independent software studio with a passion for simplicity, thoughtful design and great engineering.</p>
-      <p>We create applications that make everyday life a little better. Software that feels natural to use, respects your time and pays attention to the smallest details.</p>
-      <p>Our focus is on the Apple ecosystem, where we believe great technology and great design come together particularly well.</p>
-    </div>
-  </div>
-  <dl class="traits">
-    <div><dt>Simplicity is intentional.</dt><dd>Complexity belongs in the engineering, not in the user experience.</dd></div>
-    <div><dt>Every detail matters.</dt><dd>Typography, animations, interactions, icons and even error messages deserve attention.</dd></div>
-    <div><dt>Native by design.</dt><dd>Applications should feel at home on the devices they run on.</dd></div>
-    <div><dt>Built to last.</dt><dd>Our products should stay relevant for years, not just until the next technology trend.</dd></div>
-    <div><dt>Respect the user.</dt><dd>We protect privacy, avoid manipulative interfaces and charge fairly.</dd></div>
-    <div><dt>Less, but better.</dt><dd>Every feature must earn its place. Every product must justify its existence.</dd></div>
-  </dl>
-</section>
+<main>
+  <h1><span>Good software.</span> <span>Thoughtfully made.</span></h1>
+  <p>An independent software studio creating beautifully simple applications for everyday life. Our first product is in development.</p>
+  <!-- TODO before launch: secure the nord61.studio domain and mailbox, or change this address (appears twice on the next line) -->
+  <p><a href="mailto:hello@nord61.studio">hello@nord61.studio</a></p>
 </main>
 
-<section class="talk wrap" id="contact">
-  <div class="two">
-    <div>
-      <h2>Say hello.</h2>
-      <!-- TODO before launch: secure the nord61.studio domain and mailbox, or change this address (appears twice on the next line) -->
-      <a class="mail" href="mailto:hello@nord61.studio">hello@nord61.studio</a>
-    </div>
-    <p class="lead">For questions about the studio, or about what we’re making.</p>
-  </div>
-  <footer>
-    <p class="sign">nord61°<small>INDEPENDENT SOFTWARE STUDIO</small></p>
-    <p>© <span id="yr">2026</span> NORD61</p>
-    <p class="marks">Apple is a trademark of Apple Inc.</p>
-  </footer>
-</section>
+<footer><span>Independent by nature.</span><span>© <span id="yr">2026</span> NORD61</span></footer>
 
 <script>
 {
-  // The degree sign: a ring that can be pushed, dragged and thrown. Units are those of the SVG viewBox.
+  // The degree sign: a ring that can be pushed, dragged and thrown around the page.
+  // Positions are in the units of the SVG viewBox; speeds are set in pixels and multiplied by `px`.
   const $ = id => document.getElementById(id);
-  const play = $('play'), ball = $('ball'), svg = play.querySelector('svg');
-  const HOME = {x: 3239, y: 122}, RAD = 122, FLOOR = 720, GRAVITY = 6500, MAX = 7000;
+  const ring = $('ring'), svg = ring.ownerSVGElement;
+  const HOME = {x: 3239, y: 122}, RAD = 122;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const b = {...HOME, vx: 0, vy: 0};
-  let mode = 'home', aim = null, last = 0, still = 0, hop = null;
+  let mode = 'home', aim = null, down = null, hop = null, last = 0, still = 0, freed = 0, px = 1;
 
   // Points along each letter's outline, used for collisions
   const letters = [...document.querySelectorAll('#letters path')].map(el => {
-    const n = 160, len = el.getTotalLength();
-    return {el, points: Array.from({length: n}, (_, i) => el.getPointAtLength(len * i / n))};
-  });
+    const n = 120, len = el.getTotalLength();
+    return Array.from({length: n}, (_, i) => el.getPointAtLength(len * i / n));
+  }).flat();
   const toSvg = (x, y) => new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse());
-  const draw = () => ball.setAttribute('transform', `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)})`);
+  const draw = () => ring.setAttribute('transform', `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)})`);
 
-  // Move the ring out of whatever it touches and reflect its speed; returns the impact speed
-  const bounce = (nx, ny, depth, spring) => {
+  // Move the ring out of whatever it touches and reflect its speed
+  const bounce = (nx, ny, depth) => {
     b.x += nx * depth; b.y += ny * depth;
     const v = b.vx * nx + b.vy * ny;
-    if (v >= 0) return 0;
-    const k = 1 + (v < -250 ? spring : 0);
+    if (v >= 0) return;
+    const k = v < -80 * px ? 1.68 : 1;
     b.vx -= k * v * nx; b.vy -= k * v * ny;
-    return -v;
   };
   const collide = box => {
-    if (b.y > FLOOR - RAD) { bounce(0, -1, b.y - FLOOR + RAD, .68); b.vx *= .995; }
-    if (b.y < box.top + RAD) bounce(0, 1, box.top + RAD - b.y, .5);
-    if (b.x < box.left + RAD) bounce(1, 0, box.left + RAD - b.x, .7);
-    if (b.x > box.right - RAD) bounce(-1, 0, b.x - box.right + RAD, .7);
-    for (const {el, points} of letters) {
-      let near = RAD, hit = null;
-      for (const p of points) {
-        const d = Math.hypot(b.x - p.x, b.y - p.y);
-        if (d < near) { near = d; hit = p; }
-      }
-      if (!hit) continue;
-      const nx = (b.x - hit.x) / (near || 1), ny = (b.y - hit.y) / (near || 1);
-      const force = bounce(nx, ny, RAD - near, .68);
-      if (force > 500 && !calm.matches) {
-        const s = Math.min(34, force / 90);
-        el.animate([{transform: 'none'}, {transform: `translate(${-nx * s}px,${-ny * s}px)`}, {transform: 'none'}], {duration: 260, easing: 'ease-out'});
-      }
+    if (b.y > box.bottom - RAD) { bounce(0, -1, b.y - box.bottom + RAD); b.vx *= .996; }
+    if (b.y < box.top + RAD) bounce(0, 1, box.top + RAD - b.y);
+    if (b.x < box.left + RAD) bounce(1, 0, box.left + RAD - b.x);
+    if (b.x > box.right - RAD) bounce(-1, 0, b.x - box.right + RAD);
+    let near = RAD, hit = null;
+    for (const p of letters) {
+      const d = Math.hypot(b.x - p.x, b.y - p.y);
+      if (d < near) { near = d; hit = p; }
     }
+    if (hit) bounce((b.x - hit.x) / (near || 1), (b.y - hit.y) / (near || 1), RAD - near);
   };
 
-  const goHome = now => {
-    mode = 'hop'; b.vx = b.vy = 0;
-    hop = {x: b.x, y: b.y, t: now, high: Math.hypot(HOME.x - b.x, HOME.y - b.y) < 30 ? 0 : 420};
-  };
   const frame = now => {
     const dt = Math.min(.032, (now - last) / 1000); last = now;
     if (mode === 'hop') {
-      const p = Math.min(1, (now - hop.t) / 650);
-      b.x = hop.x + (HOME.x - hop.x) * p;
-      b.y = hop.y + (HOME.y - hop.y) * p - hop.high * 4 * p * (1 - p);
+      const p = Math.max(0, Math.min(1, (now - hop.t) / hop.ms)), e = p * p * (3 - 2 * p);
+      b.x = hop.x + (HOME.x - hop.x) * e;
+      b.y = hop.y + (HOME.y - hop.y) * e - hop.high * px * 4 * p * (1 - p);
       if (p === 1) { mode = 'home'; draw(); return; }
     } else {
-      const r = play.getBoundingClientRect(), a = toSvg(r.left, r.top), z = toSvg(r.right, r.bottom);
-      const box = {left: a.x, top: a.y, right: z.x}, steps = 8, h = dt / steps;
+      const r = document.body.getBoundingClientRect(), a = toSvg(r.left, r.top), z = toSvg(r.right, r.bottom);
+      const box = {left: a.x, top: a.y, right: z.x, bottom: z.y}, steps = 12, h = dt / steps, max = 2200 * px;
       for (let i = 0; i < steps; i++) {
         if (mode === 'held') { b.vx = (aim.x - b.x) * 22; b.vy = (aim.y - b.y) * 22; }
-        else b.vy += GRAVITY * h;
+        else b.vy += 2200 * px * h;
         const v = Math.hypot(b.vx, b.vy);
-        if (v > MAX) { b.vx *= MAX / v; b.vy *= MAX / v; }
+        if (v > max) { b.vx *= max / v; b.vy *= max / v; }
         b.x += b.vx * h; b.y += b.vy * h;
         collide(box);
       }
       if (mode === 'free') {
         b.vx *= 1 - .35 * dt;
-        still = Math.hypot(b.vx, b.vy) < 160 ? still + dt : 0;
-        if (still > .7 || now - freed > 7000) goHome(now);
+        still = Math.hypot(b.vx, b.vy) < 60 * px ? still + dt : 0;
+        if (still > .6 || now - freed > 6000) { mode = 'hop'; b.vx = b.vy = 0; hop = {x: b.x, y: b.y, t: now, ms: 800, high: 60}; }
       }
     }
     draw();
     requestAnimationFrame(frame);
   };
-  let freed = 0;
   const start = next => {
     const idle = mode === 'home';
-    mode = next; still = 0; freed = performance.now();
+    mode = next; still = 0; freed = performance.now(); px = 1 / svg.getScreenCTM().a;
     if (idle) { last = freed; requestAnimationFrame(frame); }
   };
-  const push = () => { b.vx = -900 - Math.random() * 1300; b.vy = -3500 - Math.random() * 500; start('free'); };
+  const push = () => { b.vx = (250 + Math.random() * 350) * px; b.vy = -500 * px; start('free'); };
 
-  let down = null;
-  ball.addEventListener('pointerdown', e => {
+  ring.addEventListener('pointerdown', e => {
     if (e.button) return;
-    ball.setPointerCapture(e.pointerId);
+    ring.setPointerCapture(e.pointerId);
     down = {x: e.clientX, y: e.clientY, moved: false};
   });
-  ball.addEventListener('pointermove', e => {
+  ring.addEventListener('pointermove', e => {
     if (!down) return;
     if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) return;
     down.moved = true;
@@ -263,14 +150,18 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
     const moved = down.moved; down = null;
     if (moved) start('free'); else if (e.type === 'pointerup') push();
   };
-  ball.addEventListener('pointerup', release);
-  ball.addEventListener('pointercancel', release);
-  ball.addEventListener('keydown', e => {
+  ring.addEventListener('pointerup', release);
+  ring.addEventListener('pointercancel', release);
+  ring.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); push(); }
   });
 
-  // It drops once after loading, to show that it moves
-  if (!calm.matches) setTimeout(() => { if (mode === 'home' && !down) { b.vx = 0; b.vy = -1100; start('free'); } }, 900);
+  // One small hop after loading, to show that it moves
+  if (!calm.matches) setTimeout(() => {
+    if (mode !== 'home' || down) return;
+    hop = {...HOME, t: performance.now(), ms: 420, high: 16};
+    start('hop');
+  }, 900);
 
   $('yr').textContent = new Date().getFullYear();
 }
