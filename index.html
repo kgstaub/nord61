@@ -10,17 +10,17 @@
 <meta property="og:description" content="An independent, founder-led app studio. We turn curiosity into thoughtfully crafted digital products.">
 <meta name="theme-color" content="#f5f4ef">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:light;
   --forest:#142521;--snow:#f5f4ef;--mist:#82958b;--aurora:#d4e57b;--haze:#e6eae1;
   --soft:#4b5e56;--gut:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--snow);color:var(--forest);font:17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--snow);color:var(--forest);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}
-h1,h2{font-weight:600;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
 h1{font-size:clamp(42px,6.6vw,96px)}
 h2{font-size:clamp(36px,5vw,72px)}
 a{color:inherit}
@@ -32,7 +32,7 @@ a{color:inherit}
 .btn:hover{background:var(--aurora);border-color:var(--aurora);color:var(--forest)}
 
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
-.logo{display:flex;align-items:center;min-height:44px;font-weight:700;font-size:23px;letter-spacing:-.035em;text-decoration:none}
+.logo{display:flex;align-items:center;min-height:44px;font-weight:700;font-size:23px;letter-spacing:-.025em;text-decoration:none}
 .top nav{display:flex;gap:clamp(14px,2.5vw,32px)}
 .top nav a{display:flex;align-items:center;min-height:44px;font-weight:500;font-size:16px;text-decoration:none}
 .top nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
@@ -45,7 +45,7 @@ a{color:inherit}
 .play{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:clamp(400px,54vh,620px);padding-bottom:clamp(28px,3.4vw,52px);background:var(--forest);color:var(--snow);overflow:hidden}
 .play svg{display:block;width:100%;overflow:visible}
 .play path{fill:var(--snow)}
-.play p{position:absolute;top:22px;left:var(--gut);right:var(--gut);font-size:16px;color:#b9c6bf}
+.play p{text-wrap:balance;position:absolute;top:22px;left:var(--gut);right:var(--gut);font-size:16px;color:#b9c6bf}
 #ball{cursor:grab;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
 #ball:active{cursor:grabbing}
 #ball .dot{fill:var(--aurora)}
@@ -67,7 +67,7 @@ dd{margin:6px 0 0;color:var(--soft)}
 .limni h3{display:flex;align-items:center;gap:16px;margin:0;font-size:28px;font-weight:600;letter-spacing:-.03em}
 .limni h3 img{border-radius:15px}
 .limni p{max-width:46ch;margin-top:14px;color:#c6e3ea}
-.limni .line{margin-top:28px;color:#eefafc;font-size:clamp(30px,3.6vw,52px);font-weight:600;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
+.limni .line{margin-top:28px;color:#eefafc;font-size:clamp(30px,3.6vw,52px);font-weight:600;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
 .limni .btn{margin-top:26px;background:#eefafc;border-color:#eefafc;color:#07333f}
 .limni .btn:hover{background:var(--aurora);border-color:var(--aurora)}
 .phone{justify-self:center;align-self:end;width:min(100%,310px);height:clamp(400px,42vw,540px);margin-top:clamp(32px,5vw,64px);padding:9px 9px 0;border-radius:50px 50px 0 0;background:#1b2427;overflow:hidden}
@@ -78,7 +78,7 @@ dd{margin:6px 0 0;color:var(--soft)}
 .mail{display:inline-block;margin-top:26px;font-size:clamp(21px,2.6vw,36px);font-weight:600;letter-spacing:-.025em;overflow-wrap:anywhere;text-decoration-color:var(--aurora);text-decoration-thickness:3px;text-underline-offset:8px}
 .mail:hover{text-decoration-thickness:5px}
 footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 32px;margin-top:clamp(72px,10vw,150px);padding-block:0 26px;font-size:15px}
-.sign{font-size:clamp(34px,4vw,56px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.sign{font-size:clamp(34px,4vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1}
 .sign small{display:block;margin-top:10px;font-size:13px;font-weight:500;letter-spacing:.2em;line-height:1.4}
 
 @media(max-width:760px){
@@ -111,16 +111,16 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
 
 <div class="play wrap" id="play">
   <p>The full stop is independent too. Give it a push.</p>
-  <svg viewBox="0 0 3908 710" role="group" aria-label="NORD61.">
+  <svg viewBox="0 0 4008 720" role="group" aria-label="NORD61.">
       <g id="letters">
-        <path d="M0 710V0H168L450 490V0H602V710H432L152 237V710Z"/>
-        <path d="M1034 726Q926 726 848 681Q771 636 729 553Q688 470 688 356Q688 242 729 158Q771 75 848 29Q926 -16 1034 -16Q1142 -16 1220 29Q1297 75 1338 158Q1380 242 1380 356Q1380 470 1338 553Q1297 636 1220 681Q1142 726 1034 726ZM1033 598Q1093 598 1136 570Q1178 541 1200 487Q1223 433 1223 356Q1223 279 1200 225Q1178 170 1135 141Q1093 112 1033 112Q974 112 932 141Q890 170 867 225Q845 279 845 356Q845 433 867 487Q890 541 932 570Q975 598 1033 598Z"/>
-        <path d="M1466 710V0H1777Q1855 0 1912 26Q1970 52 2001 100Q2032 147 2032 212Q2032 261 2012 299Q1991 337 1956 361Q1920 385 1874 391L1871 382Q1942 382 1979 412Q2016 443 2021 506L2039 710H1884L1871 530Q1868 489 1845 470Q1823 450 1769 450H1618V710ZM1618 323H1760Q1815 323 1846 297Q1876 272 1876 225Q1876 177 1845 153Q1814 128 1755 128H1618Z"/>
-        <path d="M2133 710V0H2378Q2551 0 2644 92Q2737 185 2737 356Q2737 526 2645 618Q2554 710 2384 710ZM2285 582H2378Q2481 582 2531 526Q2580 471 2580 355Q2580 239 2531 184Q2481 128 2378 128H2285Z"/>
-        <path d="M3066 726Q2974 726 2913 687Q2851 648 2820 575Q2789 501 2789 397Q2789 308 2807 233Q2825 157 2862 102Q2899 46 2955 15Q3012 -16 3089 -16Q3193 -16 3253 34Q3314 84 3334 170L3194 180Q3182 147 3158 128Q3135 109 3089 109Q3019 109 2979 170Q2939 231 2935 358L2914 354Q2924 325 2948 300Q2972 275 3010 259Q3047 244 3097 244Q3170 244 3224 273Q3278 302 3308 354Q3338 406 3338 476Q3338 556 3303 611Q3269 667 3208 697Q3147 726 3066 726ZM3065 605Q3119 605 3153 571Q3186 536 3186 478Q3186 440 3172 412Q3157 384 3131 368Q3104 352 3069 352Q3032 352 3003 368Q2974 384 2958 412Q2942 440 2942 478Q2942 515 2957 544Q2972 573 3000 589Q3028 605 3065 605Z"/>
-        <path d="M3534 710V243H3380V132H3441Q3485 132 3513 119Q3540 107 3552 79Q3565 50 3565 0H3686V710Z"/>
+        <path d="M0 720V0H199L519 636L470 648V0H620V720H421L101 84L150 72V720Z"/>
+        <path d="M1051 730Q971 730 903.5 703Q836 676 786.5 626.5Q737 577 709.5 508.5Q682 440 682 357Q682 247 729 164.5Q776 82 859.5 36Q943 -10 1050 -10Q1159 -10 1242 36Q1325 82 1372.5 165Q1420 248 1420 358Q1420 440 1392.5 508.5Q1365 577 1315.5 626.5Q1266 676 1198.5 703Q1131 730 1051 730ZM1050 608Q1113 608 1161 576Q1209 544 1236.5 487.5Q1264 431 1264 356Q1264 282 1237 227Q1210 172 1162 142Q1114 112 1050 112Q987 112 939 142Q891 172 864.5 226.5Q838 281 838 356Q838 432 865 488.5Q892 545 940 576.5Q988 608 1050 608Z"/>
+        <path d="M1478 720V0H1800Q1878 0 1936 26.5Q1994 53 2026 101Q2058 149 2058 213Q2058 276 2026 323.5Q1994 371 1936 397.5Q1878 424 1800 424H1600V311H1796Q1851 311 1880.5 285.5Q1910 260 1910 214Q1910 167 1881 142.5Q1852 118 1796 118H1632V720ZM1884 720 1595 346H1758L2092 720Z"/>
+        <path d="M2226 720V600H2408Q2486 600 2540.5 568.5Q2595 537 2623.5 482Q2652 427 2652 356Q2652 286 2624 233Q2596 180 2541.5 150Q2487 120 2408 120H2229V0H2408Q2529 0 2619 43.5Q2709 87 2758.5 167.5Q2808 248 2808 358Q2808 468 2758 549.5Q2708 631 2618.5 675.5Q2529 720 2409 720ZM2132 720V0H2286V720Z"/>
+        <path d="M3147 730Q3005 730 2927.5 637.5Q2850 545 2850 376Q2850 257 2887.5 170.5Q2925 84 2994 37Q3063 -10 3156 -10Q3261 -10 3327.5 45.5Q3394 101 3409 199H3256Q3251 155 3223.5 131.5Q3196 108 3155 108Q3082 108 3046 171Q3010 234 3010 366V431L2979 422Q2990 374 3018 339Q3046 304 3088.5 285Q3131 266 3184 266Q3254 266 3307 294.5Q3360 323 3389.5 374.5Q3419 426 3419 495Q3419 566 3385.5 619Q3352 672 3291 701Q3230 730 3147 730ZM3136 612Q3187 612 3221.5 582.5Q3256 553 3256 496Q3256 439 3220.5 410.5Q3185 382 3134 382Q3082 382 3046 410.5Q3010 439 3010 494Q3010 531 3027.5 557.5Q3045 584 3073.5 598Q3102 612 3136 612Z"/>
+        <path d="M3636 720V132L3653 147Q3638 178 3610 204.5Q3582 231 3544.5 249.5Q3507 268 3461 277V127Q3498 122 3538 102.5Q3578 83 3610.5 55.5Q3643 28 3657 0H3786V720Z"/>
       </g>
-      <g id="ball" role="button" tabindex="0" aria-label="Push the full stop" transform="translate(3816 618)"><circle class="hit" r="190"/><circle class="dot" r="92"/></g>
+      <g id="ball" role="button" tabindex="0" aria-label="Push the full stop" transform="translate(3916 628)"><circle class="hit" r="190"/><circle class="dot" r="92"/></g>
   </svg>
 </div>
 
@@ -177,7 +177,7 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
   // The full stop: a ball that can be pushed, dragged and thrown. Units are those of the SVG viewBox.
   const $ = id => document.getElementById(id);
   const play = $('play'), ball = $('ball'), svg = play.querySelector('svg');
-  const HOME = {x: 3816, y: 618}, RAD = 92, FLOOR = 710, GRAVITY = 6500, MAX = 7000;
+  const HOME = {x: 3916, y: 628}, RAD = 92, FLOOR = 720, GRAVITY = 6500, MAX = 7000;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const b = {...HOME, vx: 0, vy: 0};
   let mode = 'home', aim = null, last = 0, still = 0, hop = null;
