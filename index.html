@@ -3,89 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NORD61 development studio</title>
-<meta name="claude:search" content="Landing page for NORD61, an independent software development studio. Shows what the studio builds, how a project runs and how to get in touch. The main picture is an interactive chart of daylight through the year at 61 degrees north, in pale ice, vermilion and deep spruce.">
-<meta name="description" content="NORD61 is an independent development studio. We design, build and look after web apps, mobile apps and the systems behind them.">
-<meta property="og:title" content="NORD61 development studio">
-<meta property="og:description" content="We design, build and look after web apps, mobile apps and the systems behind them.">
-<meta name="theme-color" content="#eef5f3">
+<title>NORD61 app studio</title>
+<meta name="claude:search" content="Landing page for NORD61, an independent, founder-led app studio that develops its own digital products. Introduces the studio, says its first products are in development and gives a contact address. The main picture is an interactive chart of daylight through the year at 61 degrees north, in off-white, deep forest green and pale lime.">
+<meta name="description" content="NORD61 is an independent, founder-led app studio. We turn curiosity into thoughtfully crafted digital products.">
+<meta property="og:title" content="NORD61. Independent by nature.">
+<meta property="og:description" content="An independent, founder-led app studio. We turn curiosity into thoughtfully crafted digital products.">
+<meta name="theme-color" content="#f5f4ef">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Brand colours: forest, snow, mist, aurora. The light levels in the chart are steps between them. */
 :root{color-scheme:light;
-  --day:#eef5f3;--low:#f9d5c6;--dusk:#f26a44;--sea:#2f7079;--deep:#184a53;--night:#0d2f36;
-  --ink:#0b262c;--soft:#3d575c;--gut:max(5vw,18px)}
+  --forest:#142521;--snow:#f5f4ef;--mist:#82958b;--aurora:#d4e57b;
+  --low:#e1e6dc;--dusk:var(--aurora);--sea:var(--mist);--deep:#475c53;--night:var(--forest);
+  --soft:#4b5e56;--gut:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--day);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
-h1,h2{font-weight:700;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
-h2{font-size:clamp(32px,4.4vw,56px)}
-h3{font-size:clamp(22px,2.2vw,28px);font-weight:650;letter-spacing:-.015em;line-height:1.2}
+body{margin:0;background:var(--snow);color:var(--forest);font:17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+h1,h2{font-weight:600;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(42px,6.6vw,96px)}
+h2{font-size:clamp(36px,5vw,72px)}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .wrap{padding-inline:var(--gut)}
-.skip{position:absolute;left:-999px}.skip:focus{left:var(--gut);top:8px;background:var(--day);padding:8px;z-index:9}
+.skip{position:absolute;left:-999px}.skip:focus{left:var(--gut);top:8px;background:var(--snow);padding:8px;z-index:9}
+.link{display:inline-block;padding-block:8px;font-weight:600;text-decoration-thickness:2px;text-underline-offset:6px}
+.link:hover{text-decoration-thickness:4px}
 
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
-.logo{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:800;font-size:21px;letter-spacing:-.01em;text-decoration:none}
-.logo img{width:28px;height:28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.logo{display:flex;align-items:center;min-height:44px;font-weight:700;font-size:23px;letter-spacing:-.035em;text-decoration:none}
 .top nav{display:flex;gap:clamp(14px,2.5vw,32px)}
-.top nav a{display:flex;align-items:center;min-height:44px;font-weight:550;text-decoration:none}
-.top nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.top nav a{display:flex;align-items:center;min-height:44px;font-weight:500;font-size:16px;text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 
-.hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px 5vw;align-items:end;padding-block:clamp(22px,4.5vh,56px) clamp(24px,4vh,44px)}
-h1{font-size:clamp(38px,5.9vw,84px)}
-.hero p{color:var(--soft);font-size:clamp(17px,1.35vw,20px);max-width:36ch}
-.hero a{display:inline-block;margin-top:12px;padding-block:8px;color:var(--ink);font-weight:650;text-decoration-thickness:2px;text-underline-offset:5px}
+.two{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px 5vw;align-items:end}
+.hero{padding-block:clamp(22px,5vh,64px) clamp(26px,5vh,52px)}
+.lead{color:var(--soft);font-size:clamp(18px,1.4vw,21px);line-height:1.5;max-width:38ch}
+.hero .link{margin-top:12px}
 
 figure{margin:0}
 .year{position:relative;height:clamp(300px,52vh,600px)}
 .year svg{display:block;width:100%;height:100%}
-.year span{position:absolute;pointer-events:none;font-weight:600;font-size:15px;line-height:1.25}
+.year span{position:absolute;pointer-events:none;font-weight:550;font-size:15px;line-height:1.25}
 .year input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .year input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:100%}
 .year input::-moz-range-thumb{width:1px;height:100%;border:0}
-.year:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:-3px}
+.year:has(input:focus-visible){outline:3px solid var(--forest);outline-offset:-3px}
 .months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:14px;color:var(--soft);padding-top:8px}
-.months span{padding-left:6px;border-left:1px solid #b9cbc9}
+.months span{padding-left:6px;border-left:1px solid #c3cbc3}
 .months span:first-child{border:0}
-figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 40px;padding-block:20px clamp(56px,8vw,112px)}
-output{font-weight:650}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 40px;padding-block:20px 0}
+output{font-weight:600}
 figcaption p{color:var(--soft);max-width:62ch}
 
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:32px 5vw}
-.build{padding-bottom:clamp(64px,9vw,128px)}
-.build ul{list-style:none}
-.build li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 32px;padding-block:26px;border-top:2px solid var(--ink)}
-.build li p{color:var(--soft)}
+.about,.products,.talk{padding-block:clamp(72px,10vw,150px)}
+.about{align-items:start}
+.about p+p{margin-top:1em}
+.about .lead{max-width:44ch}
+.products{background:var(--forest);color:var(--snow)}
+.products .lead{color:#b9c6bf}
+.talk{background:var(--aurora);padding-bottom:0}
+.talk .lead{color:var(--forest)}
+.mail{display:inline-block;margin-top:26px;font-size:clamp(21px,2.6vw,36px);font-weight:600;letter-spacing:-.025em;overflow-wrap:anywhere;text-decoration-thickness:3px;text-underline-offset:8px}
+.mail:hover{text-decoration-thickness:5px}
+footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 32px;margin-top:clamp(72px,10vw,150px);padding-block:0 26px;font-size:15px}
+.sign{font-size:clamp(34px,4vw,56px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.sign small{display:block;margin-top:10px;font-size:13px;font-weight:500;letter-spacing:.2em;line-height:1.4}
 
-.work{background:var(--night);color:#e6f1ef;padding-block:clamp(64px,9vw,128px)}
-.work :focus-visible{outline-color:#fff}
-.work h2{max-width:17ch}
-.work ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,72px)}
-.work li{padding:22px 28px 0 0}
-.work li::before{content:"";display:block;height:14px;margin:0 -28px 22px 0;background:var(--c)}
-.work li p{margin-top:10px;color:#b5cbca}
-
-.talk{background:var(--dusk);padding-block:clamp(64px,9vw,128px) 0}
-.talk .split{align-items:end;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
-.talk h2{font-size:clamp(38px,5.9vw,84px)}
-.mail{display:inline-block;margin-top:28px;font-size:clamp(20px,2.6vw,34px);font-weight:650;letter-spacing:-.01em;overflow-wrap:anywhere;text-decoration-thickness:3px;text-underline-offset:7px}
-.mail:hover,.hero a:hover{text-decoration-thickness:5px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;margin-top:clamp(56px,8vw,112px);padding-block:22px;font-size:15px;font-weight:550}
-footer a{padding-block:10px;margin-block:-10px}
-
-@media(max-width:900px){.work ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}}
 @media(max-width:760px){
-  .hero,.split,.talk .split{grid-template-columns:minmax(0,1fr)}
-  .hero{padding-top:14px}.hero p{max-width:46ch}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:14px}
   .year{height:44vh;min-height:290px}
 }
 @media(max-width:520px){
-  .build li,.work ol{grid-template-columns:minmax(0,1fr)}
-  .work li,.work li::before{padding-right:0;margin-right:0}
   .months span{font-size:0;padding-left:4px}.months span::first-letter{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -94,16 +86,16 @@ footer a{padding-block:10px;margin-block:-10px}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
-  <a class="logo" href="#main"><img src="favicon.svg" alt="" width="28" height="28">NORD61</a>
-  <nav aria-label="Main"><a href="#build">What we build</a><a href="#contact">Contact</a></nav>
+  <a class="logo" href="#main">NORD61.</a>
+  <nav aria-label="Main"><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main id="main">
-<div class="hero wrap">
-  <h1>NORD61 is an independent development studio</h1>
+<div class="hero wrap two">
+  <h1>Good ideas deserve good software.</h1>
   <div>
-    <p>We design, build and look after web apps, mobile apps and the systems behind them.</p>
-    <a href="#contact">Tell us about your project</a>
+    <p class="lead">NORD61 is an independent app studio. We turn curiosity into thoughtfully crafted digital products.</p>
+    <a class="link" href="#products">Explore our products</a>
   </div>
 </div>
 
@@ -111,7 +103,7 @@ footer a{padding-block:10px;margin-block:-10px}
   <div class="year">
     <svg id="sky" viewBox="0 0 365 24" preserveAspectRatio="none" aria-hidden="true"></svg>
     <span style="left:47.3%;top:15%;transform:translateX(-50%)">Daylight</span>
-    <span style="left:var(--gut);top:50%;transform:translateY(-50%);color:#e6f1ef">Night</span>
+    <span style="left:var(--gut);top:50%;transform:translateY(-50%);color:var(--snow)">Night</span>
     <span style="left:47.3%;top:74%;transform:translateX(-50%);text-align:center;width:150px">In June, dusk runs straight into dawn</span>
     <input id="day" type="range" min="0" max="364" value="171" aria-label="Day of the year">
   </div>
@@ -122,39 +114,33 @@ footer a{padding-block:10px;margin-block:-10px}
   </figcaption>
 </figure>
 
-<section class="build wrap split" id="build">
-  <h2>What we build</h2>
-  <ul>
-    <li><h3>Web apps</h3><p>Customer portals, booking tools, dashboards and whole products that run in the browser.</p></li>
-    <li><h3>Mobile apps</h3><p>Apps for iPhone and Android, from the first sketch to the store listing.</p></li>
-    <li><h3>Systems and integrations</h3><p>APIs, databases and the connections that let the tools you already use share their data.</p></li>
-    <li><h3>Care after launch</h3><p>Updates, fixes and new features for software that is already in use, including software someone else wrote.</p></li>
-  </ul>
+<section class="about wrap two" id="about">
+  <h2>Independent by nature.</h2>
+  <div class="lead">
+    <p>NORD61 is founder-led and privately owned. We build software around our own ideas, with a focus on simplicity, usability and meaningful functionality.</p>
+    <p>There are no client projects and no agency business. We make things because we believe they should exist.</p>
+  </div>
 </section>
 
-<section class="work">
-  <div class="wrap">
-    <h2>How a project goes from idea to daily use</h2>
-    <ol>
-      <li style="--c:var(--sea)"><h3>Talk</h3><p>You explain the problem and who has it. We ask questions, and say so if you don’t need custom software.</p></li>
-      <li style="--c:var(--dusk)"><h3>Shape</h3><p>We agree on the smallest version worth using, and write down what it does, costs and leaves out.</p></li>
-      <li style="--c:var(--low)"><h3>Build</h3><p>You get a working version early and try it as it grows, so changes come while they are still cheap.</p></li>
-      <li style="--c:var(--day)"><h3>Run</h3><p>We launch it, hand over the code and documentation, and stay on to maintain it if you want us to.</p></li>
-    </ol>
-  </div>
+<section class="products wrap two" id="products">
+  <h2>Something is taking shape.</h2>
+  <p class="lead">Our first products are currently in development. Each will have its own name and identity, and each will be made by NORD61.</p>
 </section>
 </main>
 
 <section class="talk wrap" id="contact">
-  <div class="split">
+  <div class="two">
     <div>
-      <h2>Have something to build?</h2>
-      <!-- TODO: replace this placeholder with the studio's real address (appears twice on this line) -->
-      <a class="mail" href="mailto:hello@nord61.example">hello@nord61.example</a>
+      <h2>Say hello.</h2>
+      <!-- TODO before launch: secure the nord61.studio domain and mailbox, or change this address (appears twice on the next line) -->
+      <a class="mail" href="mailto:hello@nord61.studio">hello@nord61.studio</a>
     </div>
-    <p>A few lines are enough: what you need, who will use it and when it should be ready.</p>
+    <p class="lead">For questions about the studio, or about what we’re making.</p>
   </div>
-  <footer><span>© <span id="yr">2026</span> NORD61</span><a href="#main">Back to top</a></footer>
+  <footer>
+    <p class="sign">NORD61.<small>INDEPENDENT APP STUDIO</small></p>
+    <p>© <span id="yr">2026</span> Nord61 OÜ<br>Estonia · Europe</p>
+  </footer>
 </section>
 
 <script>
@@ -175,7 +161,8 @@ footer a{padding-block:10px;margin-block:-10px}
   // One shape per light level, brightest first, mirrored around midnight
   const band = ([alt, fill]) => {
     const up = [], down = [];
-    for (let d = 0; d <= 365; d += .5) {
+    for (let i = 0; i <= 3650; i++) {
+      const d = i / 10;
       const h = dark(d, alt);
       up.push(`${d} ${(12 - h).toFixed(3)}`);
       down.unshift(`${d} ${(12 + h).toFixed(3)}`);
@@ -183,15 +170,15 @@ footer a{padding-block:10px;margin-block:-10px}
     return `<path fill="var(--${fill})" d="M${up.join('L')}L${down.join('L')}Z"/>`;
   };
   $('sky').innerHTML = [[7, 'low'], [HORIZON, 'dusk'], [-6, 'sea'], [-12, 'deep'], [-18, 'night']].map(band).join('')
-    + '<g fill="none" stroke-width="2"><path id="lit" vector-effect="non-scaling-stroke" stroke="var(--ink)"/><path id="unlit" vector-effect="non-scaling-stroke" stroke="#fff"/></g>';
+    + '<g fill="none" stroke-width="2"><path id="lit" vector-effect="non-scaling-stroke" stroke="var(--forest)"/><path id="unlit" vector-effect="non-scaling-stroke" stroke="var(--snow)"/></g>';
   $('months').innerHTML = NAMES.map(m => `<span>${m.slice(0, 3)}</span>`).join('');
 
   const now = new Date();
   const today = Math.min(364, Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 1)) / 864e5));
   const show = () => {
-    const d = +$('day').value, h = dark(d, HORIZON), x = d + .5;
-    $('lit').setAttribute('d', `M${x} 0V${12 - h}M${x} ${12 + h}V24`);
-    $('unlit').setAttribute('d', `M${x} ${12 - h}V${12 + h}`);
+    const d = +$('day').value, h = dark(d, HORIZON), k = dark(d, -6), x = d + .5; // the marker turns light where the ground is dark
+    $('lit').setAttribute('d', `M${x} 0V${12 - k}M${x} ${12 + k}V24`);
+    $('unlit').setAttribute('d', `M${x} ${12 - k}V${12 + k}`);
     const min = Math.round((24 - 2 * h) * 60), date = new Date(Date.UTC(d === today ? now.getFullYear() : 2025, 0, 1 + d));
     const text = `${d === today ? 'Today, ' : ''}${date.getUTCDate()} ${NAMES[date.getUTCMonth()]}: ${Math.floor(min / 60)} h ${min % 60} min of daylight`;
     $('read').textContent = text;
