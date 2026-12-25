@@ -14,19 +14,15 @@
 <style>
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:light;
-  --forest:#142521;--snow:#f5f4ef;--mist:#82958b;--aurora:#d4e57b;--aurora-deep:#6c8f00;--haze:#e6eae1;
+  --forest:#142521;--snow:#f5f4ef;--mist:#82958b;--aurora:#d4e57b;--haze:#e6eae1;
   --soft:#4b5e56;--gut:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--snow);color:var(--forest);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}
 h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
-/* The brand lime is too faint on light backgrounds, so those use a deeper one */
-.deg{color:var(--aurora-deep)}
-.limni .deg,.talk .deg{color:var(--aurora)}
 h1{font-size:clamp(42px,7.4vw,112px)}
-h1 span,h2 span:not(.deg){display:block}
-.deg{font-weight:inherit}
+h1 span,h2 span{display:block}
 h2{font-size:clamp(36px,5vw,72px)}
 a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
@@ -110,7 +106,7 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
 
 <main id="main">
 <div class="hero wrap">
-  <h1><span>Good software.</span> <span>Thoughtfully made<b class="deg" aria-hidden="true">°</b></span></h1>
+  <h1><span>Good software.</span> <span>Thoughtfully made.</span></h1>
   <div class="intro">
     <p class="lead">An independent software studio creating beautifully simple applications for everyday life.</p>
     <div class="acts"><a class="btn main" href="#products">Explore our products</a><a class="btn" href="#about">About the studio</a></div>
@@ -134,13 +130,13 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
 
 <section class="products wrap" id="products">
   <div class="two">
-  <h2>Something is taking shape<span class="deg" aria-hidden="true">°</span></h2>
+  <h2>Something is taking shape.</h2>
   <p class="lead">Our first product is Limni, now in beta testing. We will release it when it is ready, and keep refining it after that.</p>
   </div>
   <article class="limni">
     <div>
       <h3><img src="products/limni-icon.webp" alt="" width="64" height="64">Limni</h3>
-      <p class="line">Know before the water rises<span class="deg" aria-hidden="true">°</span></p>
+      <p class="line">Know before the water rises.</p>
       <p>Limni shows the current level of lakes and rivers across Switzerland, and warns you before they reach the mark that matters to you.</p>
       <p>Coming to the App Store for iPhone and Apple Watch. Free during the beta.</p>
       <a class="btn" href="https://limni.app">Visit limni.app</a>
@@ -151,7 +147,7 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
 
 <section class="about wrap" id="about">
   <div class="two">
-    <h2>Independent by nature<span class="deg" aria-hidden="true">°</span></h2>
+    <h2>Independent by nature.</h2>
     <div class="lead">
       <p>We are an independent software studio with a passion for simplicity, thoughtful design and great engineering.</p>
       <p>We create applications that make everyday life a little better. Software that feels natural to use, respects your time and pays attention to the smallest details.</p>
@@ -172,7 +168,7 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
 <section class="talk wrap" id="contact">
   <div class="two">
     <div>
-      <h2>Say hello<span class="deg" aria-hidden="true">°</span></h2>
+      <h2>Say hello.</h2>
       <!-- TODO before launch: secure the nord61.studio domain and mailbox, or change this address (appears twice on the next line) -->
       <a class="mail" href="mailto:hello@nord61.studio">hello@nord61.studio</a>
     </div>
