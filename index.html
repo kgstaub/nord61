@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NORD61 app studio</title>
-<meta name="claude:search" content="Landing page for NORD61, an independent, founder-led app studio that develops its own digital products. Introduces the studio, says its first products are in development and gives a contact address. The main picture is an interactive chart of daylight through the year at 61 degrees north, in off-white, deep forest green and pale lime.">
+<meta name="claude:search" content="Landing page for NORD61, an independent, founder-led app studio that develops its own digital products. Introduces the studio, says its first products are in development and gives a contact address. A large wordmark on deep forest green has a lime full stop that visitors can push, drag and throw like a ball.">
 <meta name="description" content="NORD61 is an independent, founder-led app studio. We turn curiosity into thoughtfully crafted digital products.">
 <meta property="og:title" content="NORD61. Independent by nature.">
 <meta property="og:description" content="An independent, founder-led app studio. We turn curiosity into thoughtfully crafted digital products.">
@@ -13,10 +13,8 @@
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
-/* Brand colours: forest, snow, mist, aurora. The light levels in the chart are steps between them. */
 :root{color-scheme:light;
-  --forest:#142521;--snow:#f5f4ef;--mist:#82958b;--aurora:#d4e57b;
-  --low:#e1e6dc;--dusk:var(--aurora);--sea:var(--mist);--deep:#475c53;--night:var(--forest);
+  --forest:#142521;--snow:#f5f4ef;--mist:#82958b;--aurora:#d4e57b;--haze:#e6eae1;
   --soft:#4b5e56;--gut:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -29,8 +27,9 @@ a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .wrap{padding-inline:var(--gut)}
 .skip{position:absolute;left:-999px}.skip:focus{left:var(--gut);top:8px;background:var(--snow);padding:8px;z-index:9}
-.link{display:inline-block;padding-block:8px;font-weight:600;text-decoration-thickness:2px;text-underline-offset:6px}
-.link:hover{text-decoration-thickness:4px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:2px solid var(--forest);border-radius:25px;font-size:16px;font-weight:600;text-decoration:none;transition:background .15s,color .15s}
+.btn.main{background:var(--forest);color:var(--snow)}
+.btn:hover{background:var(--aurora);border-color:var(--aurora);color:var(--forest)}
 
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
 .logo{display:flex;align-items:center;min-height:44px;font-weight:700;font-size:23px;letter-spacing:-.035em;text-decoration:none}
@@ -41,32 +40,31 @@ a{color:inherit}
 .two{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px 5vw;align-items:end}
 .hero{padding-block:clamp(22px,5vh,64px) clamp(26px,5vh,52px)}
 .lead{color:var(--soft);font-size:clamp(18px,1.4vw,21px);line-height:1.5;max-width:38ch}
-.hero .link{margin-top:12px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 
-figure{margin:0}
-.year{position:relative;height:clamp(300px,52vh,600px)}
-.year svg{display:block;width:100%;height:100%}
-.year span{position:absolute;pointer-events:none;font-weight:550;font-size:15px;line-height:1.25}
-.year input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.year input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:100%}
-.year input::-moz-range-thumb{width:1px;height:100%;border:0}
-.year:has(input:focus-visible){outline:3px solid var(--forest);outline-offset:-3px}
-.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:14px;color:var(--soft);padding-top:8px}
-.months span{padding-left:6px;border-left:1px solid #c3cbc3}
-.months span:first-child{border:0}
-figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 40px;padding-block:20px 0}
-output{font-weight:600}
-figcaption p{color:var(--soft);max-width:62ch}
+.play{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:clamp(400px,54vh,620px);padding-bottom:clamp(28px,3.4vw,52px);background:var(--forest);color:var(--snow);overflow:hidden}
+.play svg{display:block;width:100%;overflow:visible}
+.play path{fill:var(--snow)}
+.play p{position:absolute;top:22px;left:var(--gut);right:var(--gut);font-size:16px;color:#b9c6bf}
+#ball{cursor:grab;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
+#ball:active{cursor:grabbing}
+#ball .dot{fill:var(--aurora)}
+#ball .hit{fill:transparent;r:190px}
+#ball:focus-visible .hit{stroke:var(--aurora);stroke-width:14;r:150px}
 
 .about,.products,.talk{padding-block:clamp(72px,10vw,150px)}
-.about{align-items:start}
-.about p+p{margin-top:1em}
-.about .lead{max-width:44ch}
-.products{background:var(--forest);color:var(--snow)}
-.products .lead{color:#b9c6bf}
-.talk{background:var(--aurora);padding-bottom:0}
-.talk .lead{color:var(--forest)}
-.mail{display:inline-block;margin-top:26px;font-size:clamp(21px,2.6vw,36px);font-weight:600;letter-spacing:-.025em;overflow-wrap:anywhere;text-decoration-thickness:3px;text-underline-offset:8px}
+.about .two{align-items:start}
+.about .lead{max-width:46ch}
+.about .lead p+p{margin-top:.8em}
+.traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 5vw;margin:clamp(48px,6vw,88px) 0 0}
+.traits div{border-top:2px solid var(--forest);padding-top:18px}
+dt{font-size:24px;font-weight:600;letter-spacing:-.025em}
+dd{margin:6px 0 0;color:var(--soft)}
+.products{background:var(--haze)}
+.talk{background:var(--forest);color:var(--snow);padding-bottom:0}
+.talk .lead,footer{color:#b9c6bf}
+.sign{color:var(--snow)}
+.mail{display:inline-block;margin-top:26px;font-size:clamp(21px,2.6vw,36px);font-weight:600;letter-spacing:-.025em;overflow-wrap:anywhere;text-decoration-color:var(--aurora);text-decoration-thickness:3px;text-underline-offset:8px}
 .mail:hover{text-decoration-thickness:5px}
 footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 32px;margin-top:clamp(72px,10vw,150px);padding-block:0 26px;font-size:15px}
 .sign{font-size:clamp(34px,4vw,56px);font-weight:700;letter-spacing:-.045em;line-height:1}
@@ -75,12 +73,11 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
 @media(max-width:760px){
   .two{grid-template-columns:minmax(0,1fr)}
   .hero{padding-top:14px}
-  .year{height:44vh;min-height:290px}
+  .play{height:clamp(260px,38vh,400px)}
+  .traits{grid-template-columns:minmax(0,1fr)}
+  #ball .hit{r:270px}
 }
-@media(max-width:520px){
-  .months span{font-size:0;padding-left:4px}.months span::first-letter{font-size:13px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -95,31 +92,38 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
   <h1>Good ideas deserve good software.</h1>
   <div>
     <p class="lead">NORD61 is an independent app studio. We turn curiosity into thoughtfully crafted digital products.</p>
-    <a class="link" href="#products">Explore our products</a>
+    <div class="acts"><a class="btn main" href="#products">Explore our products</a><a class="btn" href="#about">About the studio</a></div>
   </div>
 </div>
 
-<figure>
-  <div class="year">
-    <svg id="sky" viewBox="0 0 365 24" preserveAspectRatio="none" aria-hidden="true"></svg>
-    <span style="left:47.3%;top:15%;transform:translateX(-50%)">Daylight</span>
-    <span style="left:var(--gut);top:50%;transform:translateY(-50%);color:var(--snow)">Night</span>
-    <span style="left:47.3%;top:74%;transform:translateX(-50%);text-align:center;width:150px">In June, dusk runs straight into dawn</span>
-    <input id="day" type="range" min="0" max="364" value="171" aria-label="Day of the year">
-  </div>
-  <div class="months" aria-hidden="true" id="months"></div>
-  <figcaption class="wrap">
-    <output id="read" for="day">21 June: about 19 hours of daylight</output>
-    <p>A year of light at 61° north, worked out from the position of the sun. Midnight runs through the middle. Drag across it to change the day.</p>
-  </figcaption>
-</figure>
+<div class="play wrap" id="play">
+  <p>The full stop is independent too. Give it a push.</p>
+  <svg viewBox="0 0 3908 710" role="group" aria-label="NORD61.">
+      <g id="letters">
+        <path d="M0 710V0H168L450 490V0H602V710H432L152 237V710Z"/>
+        <path d="M1034 726Q926 726 848 681Q771 636 729 553Q688 470 688 356Q688 242 729 158Q771 75 848 29Q926 -16 1034 -16Q1142 -16 1220 29Q1297 75 1338 158Q1380 242 1380 356Q1380 470 1338 553Q1297 636 1220 681Q1142 726 1034 726ZM1033 598Q1093 598 1136 570Q1178 541 1200 487Q1223 433 1223 356Q1223 279 1200 225Q1178 170 1135 141Q1093 112 1033 112Q974 112 932 141Q890 170 867 225Q845 279 845 356Q845 433 867 487Q890 541 932 570Q975 598 1033 598Z"/>
+        <path d="M1466 710V0H1777Q1855 0 1912 26Q1970 52 2001 100Q2032 147 2032 212Q2032 261 2012 299Q1991 337 1956 361Q1920 385 1874 391L1871 382Q1942 382 1979 412Q2016 443 2021 506L2039 710H1884L1871 530Q1868 489 1845 470Q1823 450 1769 450H1618V710ZM1618 323H1760Q1815 323 1846 297Q1876 272 1876 225Q1876 177 1845 153Q1814 128 1755 128H1618Z"/>
+        <path d="M2133 710V0H2378Q2551 0 2644 92Q2737 185 2737 356Q2737 526 2645 618Q2554 710 2384 710ZM2285 582H2378Q2481 582 2531 526Q2580 471 2580 355Q2580 239 2531 184Q2481 128 2378 128H2285Z"/>
+        <path d="M3066 726Q2974 726 2913 687Q2851 648 2820 575Q2789 501 2789 397Q2789 308 2807 233Q2825 157 2862 102Q2899 46 2955 15Q3012 -16 3089 -16Q3193 -16 3253 34Q3314 84 3334 170L3194 180Q3182 147 3158 128Q3135 109 3089 109Q3019 109 2979 170Q2939 231 2935 358L2914 354Q2924 325 2948 300Q2972 275 3010 259Q3047 244 3097 244Q3170 244 3224 273Q3278 302 3308 354Q3338 406 3338 476Q3338 556 3303 611Q3269 667 3208 697Q3147 726 3066 726ZM3065 605Q3119 605 3153 571Q3186 536 3186 478Q3186 440 3172 412Q3157 384 3131 368Q3104 352 3069 352Q3032 352 3003 368Q2974 384 2958 412Q2942 440 2942 478Q2942 515 2957 544Q2972 573 3000 589Q3028 605 3065 605Z"/>
+        <path d="M3534 710V243H3380V132H3441Q3485 132 3513 119Q3540 107 3552 79Q3565 50 3565 0H3686V710Z"/>
+      </g>
+      <g id="ball" role="button" tabindex="0" aria-label="Push the full stop" transform="translate(3816 618)"><circle class="hit" r="190"/><circle class="dot" r="92"/></g>
+  </svg>
+</div>
 
-<section class="about wrap two" id="about">
-  <h2>Independent by nature.</h2>
-  <div class="lead">
-    <p>NORD61 is founder-led and privately owned. We build software around our own ideas, with a focus on simplicity, usability and meaningful functionality.</p>
-    <p>There are no client projects and no agency business. We make things because we believe they should exist.</p>
+<section class="about wrap" id="about">
+  <div class="two">
+    <h2>Independent by nature.</h2>
+    <div class="lead">
+      <p>NORD61 is founder-led and privately owned. We build software around our own ideas, with no client projects and no agency business.</p>
+      <p>We want to make applications that improve everyday life a little.</p>
+    </div>
   </div>
+  <dl class="traits">
+    <div><dt>Useful</dt><dd>Every product starts with a real need, often one we have ourselves.</dd></div>
+    <div><dt>Intuitive</dt><dd>We keep the scope small, so there is less to learn and less in the way.</dd></div>
+    <div><dt>Reliable</dt><dd>We would rather do a few things properly than many things halfway.</dd></div>
+  </dl>
 </section>
 
 <section class="products wrap two" id="products">
@@ -145,49 +149,119 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
 
 <script>
 {
-  const $ = id => document.getElementById(id), R = Math.PI / 180, LAT = 61 * R;
-  const NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  // The full stop: a ball that can be pushed, dragged and thrown. Units are those of the SVG viewBox.
+  const $ = id => document.getElementById(id);
+  const play = $('play'), ball = $('ball'), svg = play.querySelector('svg');
+  const HOME = {x: 3816, y: 618}, RAD = 92, FLOOR = 710, GRAVITY = 6500, MAX = 7000;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const b = {...HOME, vx: 0, vy: 0};
+  let mode = 'home', aim = null, last = 0, still = 0, hop = null;
 
-  // Sine of the sun's declination on day d (0 = 1 January)
-  const sinDecl = d => -.39779 * Math.cos(R * (.98565 * (d + 10) + 1.914 * Math.sin(R * .98565 * (d - 2))));
-  // Hours before and after midnight during which the sun is lower than `alt` degrees
-  const dark = (d, alt) => {
-    const s = sinDecl(d), c = Math.sqrt(1 - s * s);
-    const x = (Math.sin(alt * R) - Math.sin(LAT) * s) / (Math.cos(LAT) * c);
-    return 12 - Math.acos(Math.max(-1, Math.min(1, x))) / R / 15;
+  // Points along each letter's outline, used for collisions
+  const letters = [...document.querySelectorAll('#letters path')].map(el => {
+    const n = 160, len = el.getTotalLength();
+    return {el, points: Array.from({length: n}, (_, i) => el.getPointAtLength(len * i / n))};
+  });
+  const toSvg = (x, y) => new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse());
+  const draw = () => ball.setAttribute('transform', `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)})`);
+
+  // Move the ball out of whatever it touches and reflect its speed; returns the impact speed
+  const bounce = (nx, ny, depth, spring) => {
+    b.x += nx * depth; b.y += ny * depth;
+    const v = b.vx * nx + b.vy * ny;
+    if (v >= 0) return 0;
+    const k = 1 + (v < -250 ? spring : 0);
+    b.vx -= k * v * nx; b.vy -= k * v * ny;
+    return -v;
   };
-  const HORIZON = -.833; // sunrise and sunset, allowing for refraction and the sun's radius
-
-  // One shape per light level, brightest first, mirrored around midnight
-  const band = ([alt, fill]) => {
-    const up = [], down = [];
-    for (let i = 0; i <= 3650; i++) {
-      const d = i / 10;
-      const h = dark(d, alt);
-      up.push(`${d} ${(12 - h).toFixed(3)}`);
-      down.unshift(`${d} ${(12 + h).toFixed(3)}`);
+  const collide = box => {
+    if (b.y > FLOOR - RAD) { bounce(0, -1, b.y - FLOOR + RAD, .68); b.vx *= .995; }
+    if (b.y < box.top + RAD) bounce(0, 1, box.top + RAD - b.y, .5);
+    if (b.x < box.left + RAD) bounce(1, 0, box.left + RAD - b.x, .7);
+    if (b.x > box.right - RAD) bounce(-1, 0, b.x - box.right + RAD, .7);
+    for (const {el, points} of letters) {
+      let near = RAD, hit = null;
+      for (const p of points) {
+        const d = Math.hypot(b.x - p.x, b.y - p.y);
+        if (d < near) { near = d; hit = p; }
+      }
+      if (!hit) continue;
+      const nx = (b.x - hit.x) / (near || 1), ny = (b.y - hit.y) / (near || 1);
+      const force = bounce(nx, ny, RAD - near, .68);
+      if (force > 500 && !calm.matches) {
+        const s = Math.min(34, force / 90);
+        el.animate([{transform: 'none'}, {transform: `translate(${-nx * s}px,${-ny * s}px)`}, {transform: 'none'}], {duration: 260, easing: 'ease-out'});
+      }
     }
-    return `<path fill="var(--${fill})" d="M${up.join('L')}L${down.join('L')}Z"/>`;
   };
-  $('sky').innerHTML = [[7, 'low'], [HORIZON, 'dusk'], [-6, 'sea'], [-12, 'deep'], [-18, 'night']].map(band).join('')
-    + '<g fill="none" stroke-width="2"><path id="lit" vector-effect="non-scaling-stroke" stroke="var(--forest)"/><path id="unlit" vector-effect="non-scaling-stroke" stroke="var(--snow)"/></g>';
-  $('months').innerHTML = NAMES.map(m => `<span>${m.slice(0, 3)}</span>`).join('');
 
-  const now = new Date();
-  const today = Math.min(364, Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 1)) / 864e5));
-  const show = () => {
-    const d = +$('day').value, h = dark(d, HORIZON), k = dark(d, -6), x = d + .5; // the marker turns light where the ground is dark
-    $('lit').setAttribute('d', `M${x} 0V${12 - k}M${x} ${12 + k}V24`);
-    $('unlit').setAttribute('d', `M${x} ${12 - k}V${12 + k}`);
-    const min = Math.round((24 - 2 * h) * 60), date = new Date(Date.UTC(d === today ? now.getFullYear() : 2025, 0, 1 + d));
-    const text = `${d === today ? 'Today, ' : ''}${date.getUTCDate()} ${NAMES[date.getUTCMonth()]}: ${Math.floor(min / 60)} h ${min % 60} min of daylight`;
-    $('read').textContent = text;
-    $('day').setAttribute('aria-valuetext', text);
+  const goHome = now => {
+    mode = 'hop'; b.vx = b.vy = 0;
+    hop = {x: b.x, y: b.y, t: now, high: Math.hypot(HOME.x - b.x, HOME.y - b.y) < 30 ? 0 : 420};
   };
-  $('day').value = today;
-  $('day').addEventListener('input', show);
-  show();
-  $('yr').textContent = now.getFullYear();
+  const frame = now => {
+    const dt = Math.min(.032, (now - last) / 1000); last = now;
+    if (mode === 'hop') {
+      const p = Math.min(1, (now - hop.t) / 650);
+      b.x = hop.x + (HOME.x - hop.x) * p;
+      b.y = hop.y + (HOME.y - hop.y) * p - hop.high * 4 * p * (1 - p);
+      if (p === 1) { mode = 'home'; draw(); return; }
+    } else {
+      const r = play.getBoundingClientRect(), a = toSvg(r.left, r.top), z = toSvg(r.right, r.bottom);
+      const box = {left: a.x, top: a.y, right: z.x}, steps = 8, h = dt / steps;
+      for (let i = 0; i < steps; i++) {
+        if (mode === 'held') { b.vx = (aim.x - b.x) * 22; b.vy = (aim.y - b.y) * 22; }
+        else b.vy += GRAVITY * h;
+        const v = Math.hypot(b.vx, b.vy);
+        if (v > MAX) { b.vx *= MAX / v; b.vy *= MAX / v; }
+        b.x += b.vx * h; b.y += b.vy * h;
+        collide(box);
+      }
+      if (mode === 'free') {
+        b.vx *= 1 - .35 * dt;
+        still = Math.hypot(b.vx, b.vy) < 160 ? still + dt : 0;
+        if (still > .7 || now - freed > 7000) goHome(now);
+      }
+    }
+    draw();
+    requestAnimationFrame(frame);
+  };
+  let freed = 0;
+  const start = next => {
+    const idle = mode === 'home';
+    mode = next; still = 0; freed = performance.now();
+    if (idle) { last = freed; requestAnimationFrame(frame); }
+  };
+  const push = () => { b.vx = -900 - Math.random() * 1300; b.vy = -3500 - Math.random() * 500; start('free'); };
+
+  let down = null;
+  ball.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    ball.setPointerCapture(e.pointerId);
+    down = {x: e.clientX, y: e.clientY, moved: false};
+  });
+  ball.addEventListener('pointermove', e => {
+    if (!down) return;
+    if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) return;
+    down.moved = true;
+    aim = toSvg(e.clientX, e.clientY);
+    if (mode !== 'held') start('held');
+  });
+  const release = e => {
+    if (!down) return;
+    const moved = down.moved; down = null;
+    if (moved) start('free'); else if (e.type === 'pointerup') push();
+  };
+  ball.addEventListener('pointerup', release);
+  ball.addEventListener('pointercancel', release);
+  ball.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); push(); }
+  });
+
+  // One small hop after loading, to show that it moves
+  if (!calm.matches) setTimeout(() => { if (mode === 'home' && !down) { b.vx = 0; b.vy = -1900; start('free'); } }, 900);
+
+  $('yr').textContent = new Date().getFullYear();
 }
 </script>
 </body>
