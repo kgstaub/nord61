@@ -9,4 +9,4 @@ Landing page for NORD61, an independent app studio. Plain HTML, CSS and JavaScri
 
 Preview with `python3 -m http.server`, then open http://localhost:8000. To deploy, upload the folder to any static host.
 
-Before going live, confirm that the `hello@nord61.studio` mailbox exists and that the company name in the footer matches the commercial register.
+Before going live, confirm that the `hello@nord61.studio` mailbox exists, and add a legal notice and privacy policy. The legal entity belongs there, not on this page.

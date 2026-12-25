@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NORD61 app studio</title>
-<meta name="claude:search" content="Landing page for NORD61, an independent, founder-led app studio that develops its own digital products. Introduces the studio, presents Limni, its water level app for Swiss lakes and rivers now in beta, and gives a contact address. A large wordmark on deep forest green ends in a lime degree sign, a ring that visitors can push, drag and throw.">
-<meta name="description" content="NORD61 is an independent, founder-led app studio. We turn curiosity into thoughtfully crafted digital products.">
-<meta property="og:title" content="NORD61° – Independent by nature">
-<meta property="og:description" content="An independent, founder-led app studio. We turn curiosity into thoughtfully crafted digital products.">
+<meta name="claude:search" content="Landing page for NORD61, an independent app studio that makes its own thoughtfully crafted apps for the Apple ecosystem and beyond. Presents its first product, Limni, now in beta, then the studio and a contact address. A large wordmark on deep green ends in a lime degree sign, a ring that visitors can push, drag and throw.">
+<meta name="description" content="NORD61 is an independent app studio. Thoughtfully crafted apps for the Apple ecosystem and beyond.">
+<meta property="og:title" content="NORD61° – Independent by nature. Native by design.">
+<meta property="og:description" content="Thoughtfully crafted apps for the Apple ecosystem and beyond.">
 <meta name="theme-color" content="#f5f4ef">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,7 +24,9 @@ h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
 /* The brand lime is too faint on light backgrounds, so those use a deeper one */
 .deg{color:var(--aurora-deep)}
 .limni .deg,.talk .deg{color:var(--aurora)}
-h1{font-size:clamp(42px,6.6vw,96px)}
+h1{font-size:clamp(42px,7.4vw,112px)}
+h1 span,h2 span:not(.deg){display:block}
+.deg{font-weight:inherit}
 h2{font-size:clamp(36px,5vw,72px)}
 a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
@@ -43,7 +45,9 @@ a{color:inherit}
 .two{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px 5vw;align-items:end}
 .hero{padding-block:clamp(22px,5vh,64px) clamp(26px,5vh,52px)}
 .lead{color:var(--soft);font-size:clamp(18px,1.4vw,21px);line-height:1.5;max-width:38ch}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 48px;margin-top:clamp(20px,2.6vw,36px)}
+.intro .lead{max-width:none;text-wrap:balance}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
 
 .play{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:clamp(400px,54vh,620px);padding-bottom:clamp(28px,3.4vw,52px);background:var(--forest);color:var(--snow);overflow:hidden}
 .play svg{display:block;width:100%;overflow:visible}
@@ -78,6 +82,7 @@ dd{margin:6px 0 0;color:var(--soft)}
 .talk{background:var(--forest);color:var(--snow);padding-bottom:0}
 .talk .lead,footer{color:#b9c6bf}
 .sign{color:var(--snow)}
+.marks{flex-basis:100%;font-size:13px}
 .mail{display:inline-block;margin-top:26px;font-size:clamp(21px,2.6vw,36px);font-weight:600;letter-spacing:-.025em;overflow-wrap:anywhere;text-decoration-color:var(--aurora);text-decoration-thickness:3px;text-underline-offset:8px}
 .mail:hover{text-decoration-thickness:5px}
 footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 32px;margin-top:clamp(72px,10vw,150px);padding-block:0 26px;font-size:15px}
@@ -104,10 +109,10 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
 </header>
 
 <main id="main">
-<div class="hero wrap two">
-  <h1>Good ideas deserve good software<span class="deg" aria-hidden="true">°</span></h1>
-  <div>
-    <p class="lead">NORD61 is an independent app studio. We turn curiosity into thoughtfully crafted digital products.</p>
+<div class="hero wrap">
+  <h1><span>Independent by nature.</span> <span>Native by design<b class="deg" aria-hidden="true">°</b></span></h1>
+  <div class="intro">
+    <p class="lead">Thoughtfully crafted apps for the Apple ecosystem and beyond.</p>
     <div class="acts"><a class="btn main" href="#products">Explore our products</a><a class="btn" href="#about">About the studio</a></div>
   </div>
 </div>
@@ -127,21 +132,6 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
   </svg>
 </div>
 
-<section class="about wrap" id="about">
-  <div class="two">
-    <h2>Independent by nature<span class="deg" aria-hidden="true">°</span></h2>
-    <div class="lead">
-      <p>NORD61 is founder-led and privately owned. We build software around our own ideas, with no client projects and no agency business.</p>
-      <p>We want to make applications that improve everyday life a little.</p>
-    </div>
-  </div>
-  <dl class="traits">
-    <div><dt>Useful</dt><dd>Every product starts with a real need, often one we have ourselves.</dd></div>
-    <div><dt>Intuitive</dt><dd>We keep the scope small, so there is less to learn and less in the way.</dd></div>
-    <div><dt>Reliable</dt><dd>We would rather do a few things properly than many things halfway.</dd></div>
-  </dl>
-</section>
-
 <section class="products wrap" id="products">
   <div class="two">
   <h2>Something is taking shape<span class="deg" aria-hidden="true">°</span></h2>
@@ -158,6 +148,21 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
     <div class="phone"><img src="products/limni-station.webp" alt="Limni on iPhone: Lauerzersee at 447.11 metres, falling 3 cm a day, 69 cm below the flood level that was set" width="760" height="1653" loading="lazy"></div>
   </article>
 </section>
+
+<section class="about wrap" id="about">
+  <div class="two">
+    <h2><span>Small by design.</span> <span>Independent by choice<b class="deg" aria-hidden="true">°</b></span></h2>
+    <div class="lead">
+      <p>NORD61 is an independent app studio driven by curiosity, craftsmanship and a passion for technology.</p>
+      <p>With a focus on the Apple ecosystem, we create thoughtfully designed digital products that solve everyday problems without unnecessary complexity.</p>
+    </div>
+  </div>
+  <dl class="traits">
+    <div><dt>Simplicity</dt><dd>We keep the scope small, so there is less to learn and less in the way.</dd></div>
+    <div><dt>Craftsmanship</dt><dd>We would rather do a few things properly than many things halfway.</dd></div>
+    <div><dt>Independence</dt><dd>We fund and build our own products, and take on no client work.</dd></div>
+  </dl>
+</section>
 </main>
 
 <section class="talk wrap" id="contact">
@@ -171,7 +176,8 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
   </div>
   <footer>
     <p class="sign">NORD61°<small>INDEPENDENT APP STUDIO</small></p>
-    <p>© <span id="yr">2026</span> Nord61 OÜ<br>Estonia · Europe</p>
+    <p>© <span id="yr">2026</span> NORD61</p>
+    <p class="marks">Apple, iPhone and Apple Watch are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
   </footer>
 </section>
 
