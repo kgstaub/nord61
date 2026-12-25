@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NORD61 software studio</title>
-<meta name="claude:search" content="Page for NORD61, an independent software studio: the wordmark, a letter from the founder and a small footer, light or deep forest green to match the visitor's system setting. The green degree sign in the wordmark is a ring that visitors can push, drag and throw around above the letter.">
+<meta name="claude:search" content="Page for NORD61, an independent software studio: the wordmark, a letter from the founder that unfolds when its title is clicked, and a small footer, light or deep forest green to match the visitor's system setting. The green degree sign in the wordmark is a ring that visitors can push, drag and throw around above the letter.">
 <meta name="description" content="NORD61 is an independent software studio creating beautifully simple applications for everyday life.">
 <meta property="og:title" content="nord61°">
 <meta property="og:description" content="An independent software studio creating beautifully simple applications for everyday life.">
@@ -22,8 +22,15 @@ html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;--side:max(6vw,20px);padding:max(clamp(28px,5vw,72px),env(safe-area-inset-top)) max(var(--side),env(safe-area-inset-right)) max(clamp(24px,3.5vw,48px),env(safe-area-inset-bottom)) max(var(--side),env(safe-area-inset-left));color:var(--label-2);font:.9375rem/1.4 "Instrument Sans",system-ui,sans-serif;overflow:clip}
 main{flex:1}
 h1{display:flex;align-items:center;min-height:68vh;min-height:68svh;margin:0;line-height:0}
-article{max-width:37rem;padding-bottom:clamp(96px,16vw,176px);color:var(--label);font-size:1.1875rem;line-height:1.6}
-h2{margin:0 0 1.75rem;font-size:1.75rem;line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+summary{display:flex;align-items:center;gap:.7rem;width:fit-content;margin-bottom:40px;padding-block:8px;color:var(--label);cursor:pointer;list-style:none;border-radius:6px;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+summary svg{flex:none;width:.65rem;height:1.1rem;overflow:visible;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.32,.72,0,1)}
+.open summary svg{transform:rotate(90deg)}
+@media (hover:hover){summary:hover svg{transform:translateX(4px)}.open summary:hover svg{transform:rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){summary svg{transition:none}}
+article{max-width:37rem;margin-top:-16px;padding-bottom:clamp(96px,16vw,176px);color:var(--label);font-size:1.1875rem;line-height:1.6}
+h2{margin:0;font-size:min(1.75rem,7.2vw + .1rem);line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 p{margin:0 0 1.25em;text-wrap:pretty}
 .sign{margin:2.5em 0 0;font-size:1.0625rem;line-height:1.5;color:var(--label-2)}
 .sign strong{font-weight:600;color:var(--label)}
@@ -56,8 +63,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
   </svg>
   </h1>
 
-  <article>
-    <h2>A letter from the founder</h2>
+  <details id="letter">
+    <summary><h2>A letter from the founder</h2><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></summary>
+    <article>
     <p>I’ve always had a fascination with how things are made.</p>
     <p>Whether it’s a beautifully engineered mechanical watch, a carefully constructed piece of furniture or a wonderfully simple application, there is something deeply satisfying about discovering the thought and care that went into creating it.</p>
     <p>The little details. The deliberate decisions. The things you might never consciously notice, but would miss if they weren’t there.</p>
@@ -70,7 +78,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
     <p>There is a certain joy in making things well.</p>
     <p>And that, ultimately, is why I started this journey.</p>
     <p class="sign"><strong>Kenneth Staub</strong><br>Founder</p>
-  </article>
+    </article>
+  </details>
 </main>
 
 <footer><span>Independent by nature.</span><span>© <span id="yr">2026</span> NORD61</span></footer>
@@ -181,6 +190,31 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
     hop = {...HOME, t: performance.now(), ms: 420, high: 16};
     start('hop');
   }, 900);
+
+  // The letter unfolds and folds; a click halfway through turns it round
+  const letter = $('letter'), title = letter.querySelector('summary'), text = letter.querySelector('article');
+  let fold = null;
+  title.addEventListener('click', e => {
+    e.preventDefault();
+    const open = !letter.classList.contains('open'), from = letter.offsetHeight;
+    fold?.cancel();
+    letter.classList.toggle('open', open);
+    letter.open = open;
+    if (calm.matches) return;
+    const to = letter.offsetHeight, ease = 'cubic-bezier(.32,.72,0,1)';
+    letter.open = true;
+    letter.style.overflow = 'clip';
+    letter.style.overflowClipMargin = '10px';
+    text.animate({opacity: open ? [0, 1] : [1, 0]}, {duration: open ? 500 : 200, easing: 'ease-out', fill: open ? 'none' : 'forwards', id: 'fade'});
+    const run = fold = letter.animate({height: [from + 'px', to + 'px']}, {duration: open ? 550 : 400, easing: ease});
+    run.onfinish = () => {
+      letter.open = open;
+      letter.style.overflow = letter.style.overflowClipMargin = '';
+      text.getAnimations().forEach(a => a.cancel());
+    };
+  });
+  // Opened some other way, such as by the browser's search
+  letter.addEventListener('toggle', () => letter.classList.contains('open') || fold?.playState === 'running' || letter.classList.toggle('open', letter.open));
 
   $('yr').textContent = new Date().getFullYear();
 }
