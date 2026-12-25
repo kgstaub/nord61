@@ -18,7 +18,7 @@
 html{background:var(--forest);-webkit-text-size-adjust:100%}
 body{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:56px;min-height:100vh;min-height:100svh;margin:0;padding:clamp(28px,5vw,72px) max(6vw,20px) clamp(24px,3.5vw,48px);color:var(--soft);font:18px/1.55 "Instrument Sans",system-ui,sans-serif;overflow:clip}
 h1,p{margin:0}
-h1{color:var(--snow);font-size:clamp(40px,6vw,88px);font-weight:600;letter-spacing:-.03em;line-height:1.04}
+h1{margin-left:-.032em;color:var(--snow);font-size:clamp(40px,6vw,88px);font-weight:600;letter-spacing:-.03em;line-height:1.04}
 h1 span{display:block}
 main p{max-width:34em;margin-top:clamp(20px,2.4vw,32px);font-size:clamp(18px,1.5vw,21px);text-wrap:pretty}
 a{color:var(--snow);font-weight:600;text-decoration-color:var(--aurora);text-decoration-thickness:2px;text-underline-offset:7px}
@@ -26,7 +26,7 @@ a:hover{text-decoration-thickness:4px}
 a:focus-visible{outline:3px solid var(--aurora);outline-offset:6px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;font-size:15px}
 
-.mark{position:relative;z-index:1;display:block;height:clamp(40px,4.4vw,60px);width:max-content;overflow:visible;pointer-events:none}
+.mark{position:relative;z-index:1;display:block;--h:clamp(40px,4.4vw,60px);height:var(--h);width:calc(var(--h)*3361/720);overflow:visible;pointer-events:none}
 .mark path{fill:var(--snow)}
 #ring{pointer-events:auto;cursor:grab;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
 #ring:active{cursor:grabbing}
@@ -37,7 +37,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;fo
 </head>
 <body>
 <header>
-  <svg class="mark" viewBox="0 0 3361 720" role="group" aria-label="NORD61">
+  <svg class="mark" viewBox="0 0 3361 720" preserveAspectRatio="xMinYMid meet" role="group" aria-label="NORD61">
       <g id="letters">
         <path d="M0 720V210H147V330H150V720ZM355 720V404Q355 362 333.5 341Q312 320 271 320Q236 320 208.5 336Q181 352 165.5 380Q150 408 150 446L137 323Q162 267 210.5 233.5Q259 200 330 200Q415 200 460 247.5Q505 295 505 375V720Z"/>
         <path d="M843 730Q759 730 695.5 696.5Q632 663 596.5 602.5Q561 542 561 463Q561 384 596.5 325Q632 266 695.5 233Q759 200 843 200Q928 200 991.5 233Q1055 266 1090 325Q1125 384 1125 463Q1125 542 1089.5 602.5Q1054 663 990.5 696.5Q927 730 843 730ZM843 612Q878 612 906.5 594Q935 576 952 542.5Q969 509 969 462Q969 393 932.5 355.5Q896 318 843 318Q790 318 753.5 356Q717 394 717 462Q717 509 734 542.5Q751 576 779.5 594Q808 612 843 612Z"/>
