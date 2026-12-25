@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NORD61 app studio</title>
-<meta name="claude:search" content="Landing page for NORD61, an independent, founder-led app studio that develops its own digital products. Introduces the studio, says its first products are in development and gives a contact address. A large wordmark on deep forest green has a lime full stop that visitors can push, drag and throw like a ball.">
+<meta name="claude:search" content="Landing page for NORD61, an independent, founder-led app studio that develops its own digital products. Introduces the studio, presents Limni, its water level app for Swiss lakes and rivers now in beta, and gives a contact address. A large wordmark on deep forest green has a lime full stop that visitors can push, drag and throw like a ball.">
 <meta name="description" content="NORD61 is an independent, founder-led app studio. We turn curiosity into thoughtfully crafted digital products.">
 <meta property="og:title" content="NORD61. Independent by nature.">
 <meta property="og:description" content="An independent, founder-led app studio. We turn curiosity into thoughtfully crafted digital products.">
@@ -61,6 +61,17 @@ a{color:inherit}
 dt{font-size:24px;font-weight:600;letter-spacing:-.025em}
 dd{margin:6px 0 0;color:var(--soft)}
 .products{background:var(--haze)}
+/* Each product panel uses the product's own colours */
+.limni{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 5vw;margin-top:clamp(40px,5vw,72px);padding-inline:clamp(24px,5vw,80px);border-radius:28px;background:#0a4a5c;color:#eefafc;overflow:hidden}
+.limni>div:first-child{align-self:center;padding-block:clamp(32px,5vw,72px)}
+.limni h3{display:flex;align-items:center;gap:16px;margin:0;font-size:28px;font-weight:600;letter-spacing:-.03em}
+.limni h3 img{border-radius:15px}
+.limni p{max-width:46ch;margin-top:14px;color:#c6e3ea}
+.limni .line{margin-top:28px;color:#eefafc;font-size:clamp(30px,3.6vw,52px);font-weight:600;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
+.limni .btn{margin-top:26px;background:#eefafc;border-color:#eefafc;color:#07333f}
+.limni .btn:hover{background:var(--aurora);border-color:var(--aurora)}
+.phone{justify-self:center;align-self:end;width:min(100%,310px);height:clamp(400px,42vw,540px);margin-top:clamp(32px,5vw,64px);padding:9px 9px 0;border-radius:50px 50px 0 0;background:#1b2427;overflow:hidden}
+.phone img{display:block;width:100%;height:auto;border-radius:41px 41px 0 0}
 .talk{background:var(--forest);color:var(--snow);padding-bottom:0}
 .talk .lead,footer{color:#b9c6bf}
 .sign{color:var(--snow)}
@@ -74,7 +85,9 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
   .two{grid-template-columns:minmax(0,1fr)}
   .hero{padding-top:14px}
   .play{height:clamp(260px,38vh,400px)}
-  .traits{grid-template-columns:minmax(0,1fr)}
+  .traits,.limni{grid-template-columns:minmax(0,1fr)}
+  .limni>div:first-child{padding-bottom:0}
+  .phone{height:380px}
   #ball .hit{r:270px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
@@ -126,9 +139,21 @@ footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
   </dl>
 </section>
 
-<section class="products wrap two" id="products">
+<section class="products wrap" id="products">
+  <div class="two">
   <h2>Something is taking shape.</h2>
-  <p class="lead">Our first products are currently in development. Each will have its own name and identity, and each will be made by NORD61.</p>
+  <p class="lead">Our first product, Limni, is now in beta testing. Each product has its own name and identity, and each is made by NORD61.</p>
+  </div>
+  <article class="limni">
+    <div>
+      <h3><img src="products/limni-icon.webp" alt="" width="64" height="64">Limni</h3>
+      <p class="line">Know before the water rises.</p>
+      <p>Limni shows the current level of lakes and rivers across Switzerland, and warns you before they reach the mark that matters to you.</p>
+      <p>Coming to the App Store for iPhone and Apple Watch. Free during the beta.</p>
+      <a class="btn" href="https://limni.app">Visit limni.app</a>
+    </div>
+    <div class="phone"><img src="products/limni-station.webp" alt="Limni on iPhone: Lauerzersee at 447.11 metres, falling 3 cm a day, 69 cm below the flood level that was set" width="760" height="1653" loading="lazy"></div>
+  </article>
 </section>
 </main>
 
